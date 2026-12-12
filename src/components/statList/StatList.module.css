@@ -1,0 +1,36 @@
+.stat-bg {
+  background-image: url("/public/images/stat.jpg");
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  position: relative;
+  height: 376px;
+}
+
+.overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pBottom {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 50px;
+}
+
+@media screen and (max-width: 767px) {
+  .stat-bg {
+    height: 1200px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .stat-bg {
+    height: 700px;
+  }
+}

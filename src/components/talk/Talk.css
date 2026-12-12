@@ -1,0 +1,136 @@
+.talk-orange {
+  width: 520px;
+  height: 540px;
+  background-image: none;
+  margin: 38px 100px 0 5rem;
+}
+
+.img-box {
+  object-fit: cover;
+  display: block;
+  padding-left: 13rem;
+  margin-top: -50rem;
+  background-size: cover;
+  width: 50%;
+  background-repeat: no-repeat;
+}
+
+.talk-text {
+  background-color: #292d33;
+  width: 780px;
+  height: 600px;
+  background-image: none;
+  margin: -678px 0 0 auto;
+}
+
+.talk-head {
+  font-weight: 300;
+  font-size: 6rem;
+  line-height: 1.1;
+  font-family: Sora;
+  margin: 0 auto 0 0;
+  color: white;
+  padding-top: 140px;
+  padding-left: 190px;
+  word-wrap: break-word
+}
+
+.talk-desc {
+  font-size: 1.9rem;
+  color: #d9d9d9 !important;
+  margin: 10px 0 0;
+  width: 70%;
+  padding-left: 19rem;
+}
+
+.strategy-link {
+  padding-left: 190px;
+  color: #d9d9d9;
+}
+
+.btn-talk {
+  border: 2px solid white;
+  text-transform: uppercase;
+  font-size: 2.125rem;
+  letter-spacing: 2px;
+  margin: 38px auto 0 0;
+  padding: 15px 43px 15px 41px;
+  color: white;
+  text-decoration: none;
+}
+
+.btn-talk:hover {
+  background-color: white;
+  color: black;
+}
+
+.header-btn {
+  padding-left: 190px;
+  padding-top: 30px;
+}
+
+.talk {
+  padding-bottom: 200px;
+}
+
+@media (max-width: 575px) {
+  .img-box {
+    padding-right: 50px;
+    width: 100%;
+    padding-top: 30px;
+    margin-left: -6rem;
+    word-wrap: break-word;
+  }
+
+  .talk-orange {
+    width: 316px;
+    margin: 0;
+    height: 582px;
+  }
+
+  .talk-text {
+    margin-top: -40px;
+    width: 80%;
+    margin-left: 70px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin-bottom: 0;
+  }
+
+  .talk-head {
+    font-size: 2.5rem;
+    padding-left: 30px;
+    font-weight: 400;
+    line-height: 1.5;
+
+  }
+
+  .talk-desc {
+    font-size: 1.9rem;
+    padding-left: 30px;
+    width: 90%;
+    line-height: 1.5;
+
+  }
+
+  .strategy-link {
+    padding-left: 25px;
+    padding: 30px;
+  }
+
+  .btn-talk {
+    background-image: none;
+    text-transform: uppercase;
+    font-size: 1.125rem;
+    letter-spacing: 2px;
+    margin: 38px auto 0 0;
+    padding: 10px 43px 10px 41px;
+    font-size: 2rem;
+  }
+
+  .header-btn {
+    padding-left: 30px;
+  }
+
+}

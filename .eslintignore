@@ -1,0 +1,2 @@
+build/*.js config/*.js App.tsx CourseItem.tsx Header.tsx Submit.tsx Footer.tsx
+WhatWeDo.tsx CourseList.tsx Navbar.tsx SidebarData.tsx Navbar.tsx TeamMember.tsx

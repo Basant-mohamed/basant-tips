@@ -1,0 +1,164 @@
+.strategy-box {
+
+  width: 55%;
+  height: 59rem;
+  margin: -10.5rem auto 0 0;
+  background-color: #eb6928;
+
+}
+
+.strategy-img img {
+  object-fit: cover;
+  display: block;
+  padding-left: 16rem;
+  margin-top: -52rem;
+  background-size: cover;
+  width: 60%;
+  background-repeat: no-repeat;
+
+}
+
+.sterategy-two {
+  position: relative;
+  height: 54rem;
+  width: 30rem;
+  margin: -29.5rem 35rem 50px 51.5rem;
+  background-color: #eb6928;
+  z-index: 1;
+
+}
+
+.sterategy-text {
+  position: relative;
+  min-height: 390px;
+  width: 610px;
+  background-color: #292d33;
+  box-shadow: 5px 5px 20px 0 rgb(0 0 0 / 40%);
+  margin: -47rem calc(((100% - 1140px) / 2)) 60px auto;
+  z-index: 1;
+
+}
+
+.sterategy-text {
+  color: white;
+  padding: 4rem;
+}
+
+.sterategy-text h5 {
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 3px;
+  font-family: sans-serif sans-serif;
+}
+
+.sterategy-text p {
+  font-size: 5.5rem;
+  font-family: Sora;
+  margin: 20px 0 0 1px;
+  line-height: 1.2;
+  font-weight: 300;
+
+}
+
+.strategy-link {
+
+  font-size: 1.9rem;
+}
+
+.strategy-link2 {
+  color: white;
+}
+
+/* .steratgy-bg{
+    background-color:#e5e5e5;
+    width: 1263px;
+    height: 68.9vh;
+    margin-top: -40rem;
+   
+  
+} */
+
+
+
+@media(max-width:1024px) {
+  .strategy-box {
+    width: calc(((100% - 340px) / 2) + 283px);
+
+    margin-top: -50px;
+    height: 37rem;
+  }
+
+  .strategy-img img {
+    padding-left: 40px;
+    margin-top: -32rem;
+    width: 100%;
+  }
+
+  .sterategy-two {
+    height: 49.9rem;
+    margin-left: 150px;
+  }
+
+  .sterategy-text {
+
+    margin-top: -50rem;
+    margin-left: 20rem;
+    width: 70%;
+
+  }
+
+  .sterategy-text span {
+    margin-left: -150px
+  }
+}
+
+@media (max-width: 740px) {
+  html {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .strategy-box {
+    width: calc(((100% - 340px) / 2) + 283px);
+    height: 443px;
+    margin-top: -70px;
+    height: 37rem;
+  }
+
+  .strategy-img img {
+    padding-left: 0;
+    margin-top: -32rem;
+    width: 100%;
+  }
+
+  .sterategy-two {
+    height: 49.4rem;
+    margin-top: -6.9rem;
+    margin-left: 0;
+    margin-bottom: 10px;
+  }
+
+  .sterategy-text {
+
+    margin-top: -44.9rem;
+    margin-left: 4rem;
+    width: 90%;
+
+  }
+
+  .sterategy-text h5 {
+    color: #dcddde;
+  }
+
+  .sterategy-text p {
+    font-size: 3rem;
+    font-weight: 900;
+    padding-bottom: 5px;
+  }
+
+  .sterategy-text span {
+    margin-left: -30px;
+  }
+}
