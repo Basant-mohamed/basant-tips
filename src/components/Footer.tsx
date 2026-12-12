@@ -6,17 +6,17 @@ import SocialLinks from "./SocialLinks";
 export default function Footer() {
   const t = useTranslations();
   return (
-    <footer className="bg-ink text-white">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
+    <footer className="mt-auto rounded-t-[3rem] bg-ink text-white">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3">
         <div>
-          <Image src="/brand/logo-white-on-orange.jpg" alt="Basant's Tips" width={120} height={120} className="rounded-lg" />
-          <p className="mt-3 text-white/70">{t("meta.tagline")}</p>
+          <Image src="/brand/logo-white-on-orange.jpg" alt="Basant's Tips" width={110} height={110} className="rounded-2xl shadow-lg" />
+          <p className="mt-4 text-white/70">{t("meta.tagline")} ☕</p>
         </div>
         <nav aria-label={t("footer.pillars")}>
-          <ul className="space-y-2">
+          <ul className="grid grid-cols-2 gap-3">
             {(["courses", "workshops", "tips", "about", "contact"] as const).map((k) => (
               <li key={k}>
-                <Link href={`/${k}`} className="text-white/80 hover:text-white">
+                <Link href={`/${k}`} className="text-white/75 transition hover:text-brand">
                   {t(`nav.${k}`)}
                 </Link>
               </li>
@@ -24,11 +24,11 @@ export default function Footer() {
           </ul>
         </nav>
         <div>
-          <p className="mb-3 font-semibold">{t("contact.follow")}</p>
-          <SocialLinks />
+          <p className="mb-4 font-bold">{t("contact.follow")}</p>
+          <SocialLinks className="text-white" />
         </div>
       </div>
-      <p className="border-t border-white/10 py-4 text-center text-sm text-white/60">
+      <p className="border-t border-white/10 py-5 text-center text-sm text-white/55">
         © {new Date().getFullYear()} Basant&apos;s Tips. {t("footer.rights")}
       </p>
     </footer>

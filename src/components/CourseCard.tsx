@@ -8,20 +8,27 @@ export default function CourseCard({ course }: { course: Course }) {
   const t = useTranslations("courses");
   const locale = useLocale() as Locale;
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-      {course.image ? (
-        <Image src={course.image} alt={course.title[locale]} width={750} height={422} className="aspect-video w-full object-cover" />
-      ) : (
-        <div className="flex aspect-video items-center justify-center bg-gradient-to-br from-brand to-brand-deep">
-          <Image src="/brand/icon-cup-orange.jpg" alt="" width={120} height={120} className="rounded-xl" />
-        </div>
-      )}
-      <div className="flex flex-1 flex-col p-6">
+    <article className="card-lift flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm">
+      <div className="relative">
+        {course.image ? (
+          <Image src={course.image} alt={course.title[locale]} width={750} height={422} className="aspect-video w-full object-cover" />
+        ) : (
+          <div className="flex aspect-video items-center justify-center bg-linear-to-br from-brand to-brand-deep">
+            <Image src="/brand/icon-cup-orange.jpg" alt="" width={120} height={120} className="rounded-xl" />
+          </div>
+        )}
+        <span className="absolute -bottom-4 inset-s-6 rounded-full bg-linear-to-r from-brand to-brand-deep px-4 py-1.5 text-sm font-bold text-white shadow-lg">
+          Udemy
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col p-7 pt-9">
         <h3 className="text-xl font-bold">{course.title[locale]}</h3>
-        <p className="mt-2 flex-1 text-ink/75">{course.summary[locale]}</p>
-        <Link href={`/courses/${course.slug}`} className="mt-4 font-bold text-brand hover:text-brand-deep">
-          {t("details")} <span aria-hidden="true" className="inline-block rtl:rotate-180">→</span>
-        </Link>
+        <p className="mt-2 flex-1 text-ink/70">{course.summary[locale]}</p>
+        <div className="mt-6">
+          <Link href={`/courses/${course.slug}`} className="btn-gradient">
+            {t("details")}
+          </Link>
+        </div>
       </div>
     </article>
   );

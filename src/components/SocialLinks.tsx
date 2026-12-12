@@ -20,11 +20,17 @@ const links = [
 
 export default function SocialLinks({ className = "" }: { className?: string }) {
   return (
-    <ul className={`flex gap-4 ${className}`}>
+    <ul className={`flex gap-3 ${className}`}>
       {links.map((l) => (
         <li key={l.name}>
-          <a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.name} className="block hover:opacity-80">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <a
+            href={l.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={l.name}
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-current/10 transition hover:bg-linear-to-br hover:from-brand hover:to-brand-deep hover:text-white"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d={l.d} />
             </svg>
           </a>
