@@ -9,7 +9,7 @@ import VerticalTabs from "@/components/VerticalTabs";
 import CourseCta from "@/components/CourseCta";
 import { courses } from "@/content/courses";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
-import { sampleTestimonials, testimonials } from "@/content/testimonials";
+import { homeTestimonials } from "@/content/testimonials";
 import SectionHeading, { highlight } from "@/components/SectionHeading";
 import { BlobPortrait, ConcentricArcs, DotCircle, DotWave } from "@/components/Decor";
 
@@ -26,9 +26,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const featured = courses.find((c) => c.featured);
   const allTips = getTips(locale);
   const pillars = ["front-end", "code-quality", "career"] as const;
-  // Real quotes win. The made-up examples only appear in a test build (SHOW_SAMPLE_TESTIMONIALS=1).
-  const useSamples = testimonials.length === 0 && process.env.SHOW_SAMPLE_TESTIMONIALS === "1";
-  const quotes = useSamples ? sampleTestimonials : testimonials;
+  const { quotes, samples: useSamples } = homeTestimonials();
 
   return (
     <>
@@ -58,7 +56,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* Topics as tabs: topic names on one side, photo and details of the chosen topic on the other. */}
-      <section className="mx-auto max-w-6xl px-4 py-20">
+      <section id="topics" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20">
         <SectionHeading center eyebrow={t("pillarsEyebrow")} title={t.rich("pillarsTitle", highlight)} />
         <div className="mt-12">
           <VerticalTabs
@@ -131,11 +129,15 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* Featured course in a wavy band */}
-      {featured && <CourseCta course={featured} />}
+      {featured && (
+        <div id="course" className="scroll-mt-24">
+          <CourseCta course={featured} />
+        </div>
+      )}
 
       {/* Latest videos */}
       {videos.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 pt-20">
+        <section id="videos" className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading eyebrow={t("videosEyebrow")} title={t.rich("videosTitle", highlight)} />
             <a href={social.youtube} target="_blank" rel="noopener noreferrer" className="btn-outline">
@@ -178,7 +180,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
       {/* Testimonials: shown once there are quotes in src/content/testimonials.ts */}
       {quotes.length > 0 && (
-        <section className="relative isolate overflow-hidden pt-24 pb-10">
+        <section id="testimonials" className="relative isolate scroll-mt-24 overflow-hidden pt-24 pb-10">
           <DotWave className="absolute -top-6 inset-s-0 -z-10 h-auto w-[min(600px,70vw)] rtl:-scale-x-100" />
           <DotWave className="absolute bottom-0 inset-e-0 -z-10 h-auto w-[min(600px,70vw)] rotate-180 rtl:-scale-x-100" />
           <div className="mx-auto max-w-6xl px-4">

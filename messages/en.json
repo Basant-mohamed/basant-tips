@@ -14,7 +14,12 @@
     "contact": "Contact",
     "switch": "العربية",
     "menu": "Menu",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "topics": "Topics",
+    "course": "Course",
+    "videos": "Videos",
+    "testimonials": "Testimonials",
+    "pages": "Pages"
   },
   "home": {
     "heroTitle": "Make your tech career <em>easier</em>",
@@ -147,7 +152,6 @@
     "pillars": "Topics",
     "newsletterEyebrow": "Newsletter",
     "newsletterTitle": "Get the <em>tips</em>",
-    "links": "Pages",
     "follow": "Follow me"
   },
   "notFound": {

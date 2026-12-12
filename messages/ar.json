@@ -14,7 +14,12 @@
     "contact": "تواصل",
     "switch": "English",
     "menu": "القائمة",
-    "skip": "انتقل للمحتوى"
+    "skip": "انتقل للمحتوى",
+    "topics": "المواضيع",
+    "course": "الكورس",
+    "videos": "الفيديوهات",
+    "testimonials": "آراء الطلاب",
+    "pages": "الصفحات"
   },
   "home": {
     "heroTitle": "خلّي طريقك في البرمجة <em>أسهل</em>",
@@ -147,7 +152,6 @@
     "pillars": "المواضيع",
     "newsletterEyebrow": "النشرة",
     "newsletterTitle": "خليك معانا في <em>النصايح</em>",
-    "links": "الصفحات",
     "follow": "تابعني"
   },
   "notFound": {

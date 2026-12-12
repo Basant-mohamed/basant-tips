@@ -72,3 +72,9 @@ export const sampleTestimonials: Testimonial[] = [
     },
   },
 ];
+
+/** Real quotes win. The made-up examples only appear in a test build (SHOW_SAMPLE_TESTIMONIALS=1). */
+export function homeTestimonials(): { quotes: Testimonial[]; samples: boolean } {
+  const samples = testimonials.length === 0 && process.env.SHOW_SAMPLE_TESTIMONIALS === "1";
+  return { quotes: samples ? sampleTestimonials : testimonials, samples };
+}

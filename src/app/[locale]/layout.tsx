@@ -7,6 +7,7 @@ import { routing } from "@/i18n/routing";
 import { alternates, siteUrl, social } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { homeTestimonials } from "@/content/testimonials";
 import JsonLd from "@/components/JsonLd";
 import "../globals.css";
 
@@ -92,7 +93,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           }}
         />
         <NextIntlClientProvider>
-          <Header />
+          <Header showTestimonials={homeTestimonials().quotes.length > 0} />
           <main id="main" className="flex-1 pt-20">
             {children}
           </main>

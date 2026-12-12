@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
 import NewsletterForm from "./NewsletterForm";
 import SocialLinks from "./SocialLinks";
 
@@ -33,17 +32,8 @@ export default function Footer() {
         <div className="rounded-3xl bg-white p-8 text-ink shadow-xl md:p-10">
           <Image src="/brand/logo-white-on-orange.jpg" alt="Basant's Tips" width={90} height={90} className="rounded-2xl shadow-lg" />
           <p className="font-script mt-4 text-xl text-brand-deep">{t("meta.tagline")} ☕</p>
-          <nav aria-label={t("footer.links")} className="mt-6">
-            <ul className="grid grid-cols-2 gap-3">
-              {(["courses", "workshops", "tips", "about", "contact"] as const).map((k) => (
-                <li key={k}>
-                  <Link href={`/${k}`} className="font-semibold text-ink/70 transition hover:text-brand">
-                    {t(`nav.${k}`)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <p className="mt-6 font-bold">{t("footer.follow")}</p>
+          <SocialLinks className="mt-3 text-brand" />
         </div>
 
         <NewsletterForm
@@ -56,10 +46,8 @@ export default function Footer() {
         />
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 pt-12 pb-8 text-center">
-        <p className="sr-only">{t("footer.follow")}</p>
-        <SocialLinks className="justify-center text-white" />
-        <p className="mt-6 text-sm text-white/85">
+      <div className="mx-auto max-w-6xl px-4 pt-10 pb-8 text-center">
+        <p className="text-sm text-white/85">
           © {new Date().getFullYear()} Basant&apos;s Tips. {t("footer.rights")}
         </p>
       </div>
