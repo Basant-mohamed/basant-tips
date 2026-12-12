@@ -9,6 +9,22 @@
   --color-cream: #fff7f0;
   --color-sand: #f6e8dc;
   --font-sans: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  /* Hand-lettered accent, like the logo. Arabic letters fall through to Aref Ruqaa. */
+  --font-script: var(--font-kaushan), var(--font-ruqaa), cursive;
+}
+
+/* Script accents: a touch larger, never faux-bold, with room for the swashes. */
+.font-script {
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+:lang(ar) .font-script {
+  font-weight: 700;
+}
+em.font-script {
+  font-size: 1.08em;
+  padding-inline: 0.06em;
 }
 
 html {

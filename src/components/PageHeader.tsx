@@ -7,7 +7,7 @@ export default function PageHeader({ title, intro, eyebrow = "Basant's Tips" }: 
       <span aria-hidden="true" className="absolute top-10 right-1/4 -z-10 h-6 w-6 rounded-full bg-white/30" />
       <div className="mx-auto max-w-4xl px-4 py-20 text-center">
         <p className="text-sm font-bold uppercase tracking-[0.25em] text-white/80">{eyebrow}</p>
-        <h1 className="mt-3 text-4xl font-extrabold md:text-6xl">{title}</h1>
+        <h1 className="font-script mt-3 text-5xl leading-tight md:text-7xl">{title}</h1>
         {intro && <p className="mx-auto mt-4 max-w-2xl text-lg text-white/90">{intro}</p>}
       </div>
     </div>

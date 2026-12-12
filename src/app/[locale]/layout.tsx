@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cairo } from "next/font/google";
+import { Aref_Ruqaa, Cairo, Kaushan_Script } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -11,6 +11,17 @@ import JsonLd from "@/components/JsonLd";
 import "../globals.css";
 
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo", display: "swap" });
+// Accent fonts that echo the hand-lettered logo: Kaushan for Latin, Aref Ruqaa for Arabic.
+// No generated fallback for Kaushan: its fallback (Arial) has Arabic letters and would hide Aref Ruqaa.
+const kaushan = Kaushan_Script({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-kaushan",
+  display: "swap",
+  adjustFontFallback: false,
+  fallback: [],
+});
+const ruqaa = Aref_Ruqaa({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-ruqaa", display: "swap" });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -45,7 +56,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const t = await getTranslations({ locale, namespace: "meta" });
 
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={cairo.variable}>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${cairo.variable} ${kaushan.variable} ${ruqaa.variable}`}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <JsonLd
           data={{

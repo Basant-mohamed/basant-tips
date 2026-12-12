@@ -37,7 +37,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <ConcentricArcs className="absolute inset-s-0 -bottom-24 -z-10 hidden h-auto w-40 md:block lg:w-54 rtl:-scale-x-100" />
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-14 pb-20 md:pt-20 lg:grid-cols-2">
           <div>
-            <p className="text-lg font-medium text-ink/55">{tMeta("tagline")} ☕</p>
+            <p className="font-script text-2xl text-brand md:text-3xl">{tMeta("tagline")} ☕</p>
             <h1 className="mt-5 text-4xl leading-tight font-black md:text-6xl md:leading-[1.15]">{t.rich("heroTitle", highlight)}</h1>
             <p className="mt-5 max-w-xl text-lg text-ink/75">{t("heroText")}</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -117,7 +117,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           />
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-white/80">{t("workshopsEyebrow")}</p>
-            <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">{t("workshopsTitle")}</h2>
+            <h2 className="font-script mt-2 text-4xl md:text-5xl">{t("workshopsTitle")}</h2>
             <p className="mt-4 text-lg text-white/90">{t("workshopsText")}</p>
             <Link
               href="/workshops"

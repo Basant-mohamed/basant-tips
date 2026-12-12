@@ -12,7 +12,7 @@ export default function NewsletterForm({ source = "newsletter", title, text }: {
     <section className="relative isolate overflow-hidden rounded-[2.5rem] bg-linear-to-br from-brand to-brand-deep p-8 text-white md:p-12">
       <span aria-hidden="true" className="absolute -top-16 -right-16 -z-10 h-56 w-56 rounded-full bg-white/10" />
       <span aria-hidden="true" className="absolute -bottom-20 left-1/4 -z-10 h-48 w-48 rounded-full bg-white/10" />
-      <h2 className="text-2xl font-bold md:text-3xl">{title ?? t("newsletter.title")}</h2>
+      <h2 className="font-script text-3xl md:text-4xl">{title ?? t("newsletter.title")}</h2>
       <p className="mt-2 text-white/90">{text ?? t("newsletter.text")}</p>
       {state.ok ? (
         <p role="status" className="mt-6 rounded-xl bg-white/15 p-4 font-semibold">

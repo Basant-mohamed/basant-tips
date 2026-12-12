@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3">
         <div>
           <Image src="/brand/logo-white-on-orange.jpg" alt="Basant's Tips" width={110} height={110} className="rounded-2xl shadow-lg" />
-          <p className="mt-4 text-white/70">{t("meta.tagline")} ☕</p>
+          <p className="font-script mt-4 text-xl text-white/80">{t("meta.tagline")} ☕</p>
         </div>
         <nav aria-label={t("footer.pillars")}>
           <ul className="grid grid-cols-2 gap-3">

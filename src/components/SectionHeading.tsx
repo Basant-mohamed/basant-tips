@@ -25,5 +25,5 @@ export default function SectionHeading({
 
 /** Rich-text tag map for next-intl: `t.rich("key", highlight)` turns <em>word</em> into a gradient word. */
 export const highlight = {
-  em: (chunks: ReactNode) => <em className="text-gradient not-italic">{chunks}</em>,
+  em: (chunks: ReactNode) => <em className="text-gradient font-script not-italic">{chunks}</em>,
 };
