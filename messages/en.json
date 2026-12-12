@@ -62,16 +62,14 @@
     "videosEyebrow": "YouTube",
     "videosTitle": "Latest <em>videos</em>",
     "videosMore": "All videos on YouTube",
-    "workshopsEyebrow": "Live & hands-on",
-    "workshopsTitle": "Live workshops",
-    "workshopsText": "Hands-on workshops on React, clean code, Git and leadership. Register your interest and hear first when one opens.",
-    "workshopsCta": "Register your interest",
     "ctaEyebrow": "Start learning today ☕",
     "ctaTitle": "Write clean code that's easy to change",
     "ctaText": "My Object-Oriented Programming & SOLID course takes you step by step through practical examples, explained in Arabic, at your own pace.",
     "testimonialsEyebrow": "Testimonials",
     "testimonialsTitle": "What they <em>think</em>",
-    "testimonialsDot": "Show testimonials {n}"
+    "testimonialsDot": "Show testimonials {n}",
+    "testimonialsSample": "Example",
+    "testimonialsSampleName": "Example student {n}"
   },
   "courses": {
     "title": "Courses",

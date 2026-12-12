@@ -9,7 +9,16 @@ export type Quote = { name: string; role: string; quote: string };
  * Swipe or scroll to move, or use the dots. It advances on its own every few seconds, pausing while the
  * pointer or keyboard focus is inside and when the visitor prefers reduced motion.
  */
-export default function TestimonialCarousel({ items, dotLabel }: { items: Quote[]; dotLabel: string }) {
+export default function TestimonialCarousel({
+  items,
+  dotLabel,
+  sampleLabel,
+}: {
+  items: Quote[];
+  dotLabel: string;
+  /** When set, every card shows this badge (used for made-up test quotes). */
+  sampleLabel?: string;
+}) {
   const track = useRef<HTMLUListElement>(null);
   const [page, setPage] = useState(0);
   const [pages, setPages] = useState(1);
@@ -68,6 +77,11 @@ export default function TestimonialCarousel({ items, dotLabel }: { items: Quote[
         {items.map((q, i) => (
           <li key={i} className="w-full shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
             <figure className="relative flex h-full flex-col rounded-3xl bg-white p-8 shadow-sm transition hover:shadow-lg">
+              {sampleLabel && (
+                <span className="mb-4 w-fit rounded-full border border-dashed border-brand px-3 py-0.5 text-xs font-bold text-brand-deep">
+                  {sampleLabel}
+                </span>
+              )}
               <blockquote className="flex-1 text-ink/80 italic">“{q.quote}”</blockquote>
               <figcaption className="mt-8 pe-14">
                 <p className="text-lg font-black">{q.name}</p>

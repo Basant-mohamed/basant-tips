@@ -62,16 +62,14 @@
     "videosEyebrow": "يوتيوب",
     "videosTitle": "أحدث <em>الفيديوهات</em>",
     "videosMore": "كل الفيديوهات على يوتيوب",
-    "workshopsEyebrow": "لايف وتفاعلي",
-    "workshopsTitle": "ورش عمل لايف",
-    "workshopsText": "ورش تفاعلية في React و Clean Code و Git والقيادة. سجّل اهتمامك وأول ما تتعلن ورشة هتعرف.",
-    "workshopsCta": "سجّل اهتمامك",
     "ctaEyebrow": "ابدأ اتعلم النهارده ☕",
     "ctaTitle": "اكتب كود نظيف وسهل التعديل",
     "ctaText": "كورس البرمجة كائنية التوجه ومبادئ SOLID بيمشي معاك خطوة بخطوة بأمثلة عملية، بالعربي، وعلى راحتك.",
     "testimonialsEyebrow": "آراء الطلاب",
     "testimonialsTitle": "قالوا <em>إيه</em>؟",
-    "testimonialsDot": "اعرض الآراء {n}"
+    "testimonialsDot": "اعرض الآراء {n}",
+    "testimonialsSample": "مثال",
+    "testimonialsSampleName": "طالب للتجربة {n}"
   },
   "courses": {
     "title": "الكورسات",
