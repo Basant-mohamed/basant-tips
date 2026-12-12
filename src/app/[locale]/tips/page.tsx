@@ -27,7 +27,7 @@ export default async function TipsPage({ params }: PageProps<"/[locale]/tips">) 
           const list = tips.filter((tip) => tip.pillar === p);
           if (!list.length) return null;
           return (
-            <section key={p} className="mb-12">
+            <section key={p} id={p} className="mb-12 scroll-mt-28">
               <h2 className="text-2xl font-extrabold">{t(`home.pillars.${p}.title`)}</h2>
               <div className="mt-6 grid gap-6 md:grid-cols-3">
                 {list.map((tip) => (

@@ -23,37 +23,55 @@
     "ctaYoutube": "YouTube channel",
     "pillarsEyebrow": "Topics",
     "pillarsTitle": "What you'll <em>learn</em> here",
+    "pillarsLatest": "Latest tips on this topic",
+    "pillarsCta": "Read the tips",
     "pillars": {
       "front-end": {
         "title": "Front-end",
-        "text": "JavaScript, React and practical tips to build better interfaces."
+        "text": "JavaScript, React and practical tips to build better interfaces.",
+        "tags": [
+          "JavaScript",
+          "React",
+          "CSS"
+        ]
       },
       "code-quality": {
         "title": "Code quality & thinking",
-        "text": "Problem solving, SOLID, design patterns, Git and architecture."
+        "text": "Problem solving, SOLID, design patterns, Git and architecture.",
+        "tags": [
+          "SOLID",
+          "Design Patterns",
+          "Git",
+          "Architecture"
+        ]
       },
       "career": {
         "title": "Leadership & career",
-        "text": "Lead notes: how to grow at work and work well with a team."
+        "text": "Lead notes: how to grow at work and work well with a team.",
+        "tags": [
+          "Leadership",
+          "Teamwork",
+          "Career growth"
+        ]
       }
     },
     "coursesTitle": "Courses",
-    "coursesEyebrow": "Courses",
-    "coursesHeading": "Pick your next <em>course</em>",
-    "allCourses": "All courses",
     "statsStudents": "students",
     "statsVideos": "videos",
     "statsFollowers": "followers",
     "videosEyebrow": "YouTube",
     "videosTitle": "Latest <em>videos</em>",
     "videosMore": "All videos on YouTube",
-    "tipsEyebrow": "Tips",
-    "tipsTitle": "Latest <em>tips</em>",
-    "allTips": "All tips",
     "workshopsEyebrow": "Live & hands-on",
     "workshopsTitle": "Live workshops",
     "workshopsText": "Hands-on workshops on React, clean code, Git and leadership. Register your interest and hear first when one opens.",
-    "workshopsCta": "Register your interest"
+    "workshopsCta": "Register your interest",
+    "ctaEyebrow": "Start learning today ☕",
+    "ctaTitle": "Write clean code that's easy to change",
+    "ctaText": "My Object-Oriented Programming & SOLID course takes you step by step through practical examples, explained in Arabic, at your own pace.",
+    "testimonialsEyebrow": "Testimonials",
+    "testimonialsTitle": "What they <em>think</em>",
+    "testimonialsDot": "Show testimonials {n}"
   },
   "courses": {
     "title": "Courses",

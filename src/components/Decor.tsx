@@ -87,3 +87,30 @@ export function BlobPortrait({ src, alt, className = "" }: { src: string; alt: s
     </svg>
   );
 }
+
+/** A ribbon of dots rising in a wave and fading out, like a soft dotted mesh. */
+export function DotWave({ className = "" }: { className?: string }) {
+  const cols = 44;
+  const rows = 12;
+  const dots: { x: number; y: number; r: number; o: number }[] = [];
+  for (let u = 0; u < cols; u++) {
+    const fade = 1 - u / cols;
+    for (let v = 0; v < rows; v++) {
+      dots.push({
+        x: 8 + u * 13.5,
+        y: 170 + 70 * Math.sin(u / 8 + v / 7) + v * 9 - u * 2.2,
+        r: 0.9 + 1.2 * fade,
+        o: 0.05 + 0.28 * fade,
+      });
+    }
+  }
+  return (
+    <svg viewBox="0 0 600 352" width="600" height="352" className={className} aria-hidden="true" focusable="false">
+      <g fill={ORANGE}>
+        {dots.map((d, i) => (
+          <circle key={i} cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r={d.r.toFixed(2)} fillOpacity={d.o.toFixed(2)} />
+        ))}
+      </g>
+    </svg>
+  );
+}

@@ -2,15 +2,17 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { courses } from "@/content/courses";
 import { getTips } from "@/lib/tips";
 import { getLatestVideos } from "@/lib/youtube";
 import { social } from "@/lib/site";
-import CourseTabs from "@/components/CourseTabs";
-import TipCard from "@/components/TipCard";
+import VerticalTabs from "@/components/VerticalTabs";
+import CourseCta from "@/components/CourseCta";
+import { courses } from "@/content/courses";
+import TestimonialCarousel from "@/components/TestimonialCarousel";
+import { testimonials } from "@/content/testimonials";
 import NewsletterForm from "@/components/NewsletterForm";
 import SectionHeading, { highlight } from "@/components/SectionHeading";
-import { BlobPortrait, ConcentricArcs, DotCircle } from "@/components/Decor";
+import { BlobPortrait, ConcentricArcs, DotCircle, DotWave } from "@/components/Decor";
 
 export const revalidate = 86400;
 
@@ -22,13 +24,9 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const t = await getTranslations("home");
   const tMeta = await getTranslations("meta");
   const videos = await getLatestVideos(6);
-  const tips = getTips(locale).slice(0, 3);
-
-  const stats = [
-    { value: "+500", label: t("statsStudents") },
-    { value: "+128", label: t("statsVideos") },
-    { value: "+2000", label: t("statsFollowers") },
-  ];
+  const featured = courses.find((c) => c.featured);
+  const allTips = getTips(locale);
+  const pillars = ["front-end", "code-quality", "career"] as const;
 
   return (
     <>
@@ -57,77 +55,81 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      {/* Topics as service cards */}
+      {/* Topics as tabs: topic names on one side, photo and details of the chosen topic on the other. */}
       <section className="mx-auto max-w-6xl px-4 py-20">
         <SectionHeading center eyebrow={t("pillarsEyebrow")} title={t.rich("pillarsTitle", highlight)} />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {(["front-end", "code-quality", "career"] as const).map((p) => (
-            <div key={p} className="card-lift rounded-3xl bg-white p-8 text-center shadow-sm">
-              <span
-                className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-linear-to-br from-brand to-brand-deep font-mono text-2xl font-bold text-white shadow-lg"
-                dir="ltr"
-                aria-hidden="true"
-              >
-                {pillarIcons[p]}
-              </span>
-              <h3 className="mt-6 text-xl font-bold">{t(`pillars.${p}.title`)}</h3>
-              <p className="mt-3 text-ink/70">{t(`pillars.${p}.text`)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Counters */}
-      <section className="mx-auto max-w-6xl px-4">
-        <dl className="grid grid-cols-3 gap-4 rounded-3xl bg-ink p-6 text-center text-white md:p-10">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <dt className="sr-only">{s.label}</dt>
-              <dd className="text-3xl font-extrabold text-gradient md:text-5xl" dir="ltr">{s.value}</dd>
-              <dd className="mt-1 text-white/75">{s.label}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {/* Courses as tabs */}
-      <section className="mx-auto max-w-6xl px-4 py-20">
-        <SectionHeading center eyebrow={t("coursesEyebrow")} title={t.rich("coursesHeading", highlight)} />
         <div className="mt-12">
-          <CourseTabs courses={courses} />
+          <VerticalTabs
+            label={t("pillarsEyebrow")}
+            labels={pillars.map((p) => (
+              <span key={p} className="flex items-center gap-3">
+                <span className="font-mono text-sm opacity-80" dir="ltr" aria-hidden="true">
+                  {pillarIcons[p]}
+                </span>
+                {t(`pillars.${p}.title`)}
+              </span>
+            ))}
+            panels={pillars.map((p) => {
+              const related = allTips.filter((tip) => tip.pillar === p).slice(0, 3);
+              return (
+                <>
+                  <div className="relative">
+                    <Image
+                      src={`/topics/${p}.jpg`}
+                      alt=""
+                      width={900}
+                      height={600}
+                      sizes="(min-width: 1024px) 400px, (min-width: 768px) 45vw, 90vw"
+                      className="aspect-3/2 w-full rounded-2xl object-cover"
+                    />
+                    <span
+                      className="absolute -bottom-5 inset-s-6 flex h-14 w-14 items-center justify-center rounded-full bg-linear-to-br from-brand to-brand-deep font-mono text-lg font-bold text-white shadow-lg ring-4 ring-white"
+                      dir="ltr"
+                      aria-hidden="true"
+                    >
+                      {pillarIcons[p]}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-extrabold">{t(`pillars.${p}.title`)}</h3>
+                    <p className="mt-3 text-ink/75">{t(`pillars.${p}.text`)}</p>
+                    <ul className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
+                      {(t.raw(`pillars.${p}.tags`) as string[]).map((tag) => (
+                        <li key={tag} className="rounded-full bg-sand px-3 py-1 text-brand-dark">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                    {related.length > 0 && (
+                      <>
+                        <p className="mt-6 text-sm font-bold text-ink/60">{t("pillarsLatest")}</p>
+                        <ul className="mt-2 space-y-2">
+                          {related.map((tip) => (
+                            <li key={tip.slug} className="flex gap-2">
+                              <span className="text-brand" aria-hidden="true">✔</span>
+                              <Link href={`/tips/${tip.slug}`} className="font-semibold hover:text-brand-deep">
+                                {tip.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                    <div className="mt-7">
+                      <Link href={{ pathname: "/tips", hash: p }} className="btn-gradient">
+                        {t("pillarsCta")}
+                      </Link>
+                    </div>
+                  </div>
+                </>
+              );
+            })}
+          />
         </div>
-        <p className="mt-8 text-center">
-          <Link href="/courses" className="font-bold text-brand-deep hover:text-brand">
-            {t("allCourses")} <span aria-hidden="true" className="inline-block rtl:rotate-180">→</span>
-          </Link>
-        </p>
       </section>
 
-      {/* Call to action: workshops */}
-      <section className="mx-auto max-w-6xl px-4">
-        <div className="relative isolate grid items-center gap-8 overflow-hidden rounded-[2.5rem] bg-linear-to-br from-brand to-brand-deep p-8 text-white md:grid-cols-[2fr_3fr] md:p-14">
-          <span aria-hidden="true" className="absolute -top-20 -right-20 -z-10 h-64 w-64 rounded-full bg-white/10" />
-          <span aria-hidden="true" className="absolute -bottom-24 left-1/3 -z-10 h-56 w-56 rounded-full bg-white/10" />
-          <Image
-            src="/brand/icon-cup-orange.jpg"
-            alt=""
-            width={300}
-            height={300}
-            className="mx-auto w-40 rounded-3xl shadow-2xl ring-8 ring-white/15 md:w-60"
-          />
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-white/80">{t("workshopsEyebrow")}</p>
-            <h2 className="font-script mt-2 text-4xl md:text-5xl">{t("workshopsTitle")}</h2>
-            <p className="mt-4 text-lg text-white/90">{t("workshopsText")}</p>
-            <Link
-              href="/workshops"
-              className="mt-8 inline-block rounded-full bg-white px-8 py-3 font-bold text-brand-deep shadow-lg transition hover:-translate-y-0.5"
-            >
-              {t("workshopsCta")}
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Featured course in a wavy band */}
+      {featured && <CourseCta course={featured} />}
 
       {/* Latest videos */}
       {videos.length > 0 && (
@@ -172,22 +174,50 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         </section>
       )}
 
-      {/* Latest tips */}
-      <section className="mx-auto max-w-6xl px-4 py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading eyebrow={t("tipsEyebrow")} title={t.rich("tipsTitle", highlight)} />
-          <Link href="/tips" className="btn-outline">
-            {t("allTips")}
-          </Link>
-        </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {tips.map((tip) => (
-            <TipCard key={tip.slug} tip={tip} />
-          ))}
+      {/* Call to action: workshops */}
+      <section className="mx-auto max-w-6xl px-4 pt-20">
+        <div className="relative isolate grid items-center gap-8 overflow-hidden rounded-[2.5rem] bg-linear-to-br from-brand to-brand-deep p-8 text-white md:grid-cols-[2fr_3fr] md:p-14">
+          <span aria-hidden="true" className="absolute -top-20 -right-20 -z-10 h-64 w-64 rounded-full bg-white/10" />
+          <span aria-hidden="true" className="absolute -bottom-24 left-1/3 -z-10 h-56 w-56 rounded-full bg-white/10" />
+          <Image
+            src="/brand/icon-cup-orange.jpg"
+            alt=""
+            width={300}
+            height={300}
+            className="mx-auto w-40 rounded-3xl shadow-2xl ring-8 ring-white/15 md:w-60"
+          />
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-white/80">{t("workshopsEyebrow")}</p>
+            <h2 className="font-script mt-2 text-4xl md:text-5xl">{t("workshopsTitle")}</h2>
+            <p className="mt-4 text-lg text-white/90">{t("workshopsText")}</p>
+            <Link
+              href="/workshops"
+              className="mt-8 inline-block rounded-full bg-white px-8 py-3 font-bold text-brand-deep shadow-lg transition hover:-translate-y-0.5"
+            >
+              {t("workshopsCta")}
+            </Link>
+          </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 pb-20">
+      {/* Testimonials: shown only once there are real quotes in src/content/testimonials.ts */}
+      {testimonials.length > 0 && (
+        <section className="relative isolate overflow-hidden pt-24 pb-10">
+          <DotWave className="absolute -top-6 inset-s-0 -z-10 h-auto w-[min(600px,70vw)] rtl:-scale-x-100" />
+          <DotWave className="absolute bottom-0 inset-e-0 -z-10 h-auto w-[min(600px,70vw)] rotate-180 rtl:-scale-x-100" />
+          <div className="mx-auto max-w-6xl px-4">
+            <SectionHeading center eyebrow={t("testimonialsEyebrow")} title={t.rich("testimonialsTitle", highlight)} />
+            <div className="mt-12">
+              <TestimonialCarousel
+                dotLabel={t("testimonialsDot")}
+                items={testimonials.map((q) => ({ name: q.name, role: q.role[locale], quote: q.quote[locale] }))}
+              />
+            </div>
+          </div>
+        </section>
+      )}
+
+      <div className="mx-auto max-w-6xl px-4 py-20">
         <NewsletterForm source="home" />
       </div>
     </>

@@ -23,37 +23,55 @@
     "ctaYoutube": "القناة على يوتيوب",
     "pillarsEyebrow": "المواضيع",
     "pillarsTitle": "هتتعلم <em>إيه</em> هنا؟",
+    "pillarsLatest": "أحدث النصايح في الموضوع ده",
+    "pillarsCta": "اقرأ النصايح",
     "pillars": {
       "front-end": {
         "title": "Front-end",
-        "text": "JavaScript و React ونصايح عملية تخليك تبني واجهات أحسن."
+        "text": "JavaScript و React ونصايح عملية تخليك تبني واجهات أحسن.",
+        "tags": [
+          "JavaScript",
+          "React",
+          "CSS"
+        ]
       },
       "code-quality": {
         "title": "جودة الكود والتفكير",
-        "text": "Problem Solving و SOLID و Design Patterns و Git والـ Architecture."
+        "text": "Problem Solving و SOLID و Design Patterns و Git والـ Architecture.",
+        "tags": [
+          "SOLID",
+          "Design Patterns",
+          "Git",
+          "Architecture"
+        ]
       },
       "career": {
         "title": "القيادة والتطور المهني",
-        "text": "خواطر ليد: إزاي تكبر في شغلك وتشتغل مع فريق."
+        "text": "خواطر ليد: إزاي تكبر في شغلك وتشتغل مع فريق.",
+        "tags": [
+          "القيادة",
+          "الشغل مع فريق",
+          "التطور المهني"
+        ]
       }
     },
     "coursesTitle": "الكورسات",
-    "coursesEyebrow": "الكورسات",
-    "coursesHeading": "اختار <em>كورسك</em> الجاي",
-    "allCourses": "كل الكورسات",
     "statsStudents": "طالب",
     "statsVideos": "فيديو",
     "statsFollowers": "متابع",
     "videosEyebrow": "يوتيوب",
     "videosTitle": "أحدث <em>الفيديوهات</em>",
     "videosMore": "كل الفيديوهات على يوتيوب",
-    "tipsEyebrow": "نصايح",
-    "tipsTitle": "أحدث <em>النصايح</em>",
-    "allTips": "كل النصايح",
     "workshopsEyebrow": "لايف وتفاعلي",
     "workshopsTitle": "ورش عمل لايف",
     "workshopsText": "ورش تفاعلية في React و Clean Code و Git والقيادة. سجّل اهتمامك وأول ما تتعلن ورشة هتعرف.",
-    "workshopsCta": "سجّل اهتمامك"
+    "workshopsCta": "سجّل اهتمامك",
+    "ctaEyebrow": "ابدأ اتعلم النهارده ☕",
+    "ctaTitle": "اكتب كود نظيف وسهل التعديل",
+    "ctaText": "كورس البرمجة كائنية التوجه ومبادئ SOLID بيمشي معاك خطوة بخطوة بأمثلة عملية، بالعربي، وعلى راحتك.",
+    "testimonialsEyebrow": "آراء الطلاب",
+    "testimonialsTitle": "قالوا <em>إيه</em>؟",
+    "testimonialsDot": "اعرض الآراء {n}"
   },
   "courses": {
     "title": "الكورسات",

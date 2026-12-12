@@ -11,6 +11,54 @@
   --font-sans: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
   /* Hand-lettered accent, like the logo. Arabic letters fall through to Aref Ruqaa. */
   --font-script: var(--font-kaushan), var(--font-ruqaa), cursive;
+  --animate-fade-in: fade-in 0.4s ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Full-width band with wavy top and bottom edges (the shape stretches with the section). */
+.wave-band {
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 736' preserveAspectRatio='none'%3E%3Cpath d='M0 0C500 40 900 75 1200 62C1400 55 1520 35 1600 18L1600 736C1450 720 1200 680 900 662C500 645 250 670 0 710Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--wave) center / 100% 100% no-repeat;
+  mask: var(--wave) center / 100% 100% no-repeat;
+}
+
+/* Light peach on the photo side, deep orange behind the white text. */
+.wave-band-tint {
+  background-image: linear-gradient(
+    to right,
+    rgb(247 197 159 / 0.9),
+    rgb(221 98 0 / 0.9) 45%,
+    rgb(200 68 26 / 0.95)
+  );
+}
+[dir="rtl"] .wave-band-tint {
+  background-image: linear-gradient(
+    to left,
+    rgb(247 197 159 / 0.9),
+    rgb(221 98 0 / 0.9) 45%,
+    rgb(200 68 26 / 0.95)
+  );
+}
+
+/* A hidden tab panel must stay hidden even though the panel sets display: grid. */
+[role="tabpanel"][hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in {
+    animation: none;
+  }
 }
 
 /* Script accents: a touch larger, never faux-bold, with room for the swashes. */
