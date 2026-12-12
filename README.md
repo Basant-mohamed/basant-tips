@@ -1,70 +1,56 @@
-# Getting Started with Create React App
+# Basant's Tips
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The website for Basant's Tips courses, workshops and programming tips. Built with Next.js 16 (App Router), Tailwind CSS 4 and next-intl. Arabic (`/ar`, right to left) is the default language, and English is at `/en`.
 
-## Available Scripts
+## Run it
 
-In the project directory, you can run:
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
+```
 
-### `npm start`
+Copy `.env.example` to `.env.local` and fill it in:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- `NEXT_PUBLIC_SITE_URL`: the live domain, used for canonical links, the sitemap and share images.
+- `BREVO_API_KEY`, `BREVO_LIST_ID`: newsletter and workshop signups go to this Brevo list.
+- `RESEND_API_KEY`, `CONTACT_TO_EMAIL`: contact form messages are emailed here.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Without these keys the forms only log to the console in development, and show an error in production.
 
-### `npm test`
+## Where things live
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| What | Where |
+|---|---|
+| Arabic and English UI text | `messages/ar.json`, `messages/en.json` |
+| Courses | `src/content/courses.ts` |
+| Tips articles | `src/content/tips/<slug>.ar.md` and `<slug>.en.md` |
+| Brand images | `public/brand/` |
+| Colors and fonts | `src/app/globals.css` |
+| Pages | `src/app/[locale]/…` |
+| SEO: sitemap and robots | `src/app/sitemap.ts`, `src/app/robots.ts` |
 
-### `npm run build`
+### Add a tip
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Create `src/content/tips/my-tip.ar.md` (and `my-tip.en.md` for English):
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```md
+---
+title: "Title"
+description: "One or two sentences for Google and share cards."
+date: "2026-12-20"
+pillar: "front-end"   # front-end | code-quality | career
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Article text in Markdown.
+```
 
-### `npm run eject`
+It shows up on the Tips page, the home page and in the sitemap automatically.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Add a course
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Add an entry to `src/content/courses.ts`. Set `featured: true` to show it on the home page.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Deploy
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Deploy on Vercel: import the GitHub repo, add the environment variables above, and connect the domain.
