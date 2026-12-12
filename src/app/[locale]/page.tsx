@@ -10,7 +10,6 @@ import CourseCta from "@/components/CourseCta";
 import { courses } from "@/content/courses";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
 import { sampleTestimonials, testimonials } from "@/content/testimonials";
-import NewsletterForm from "@/components/NewsletterForm";
 import SectionHeading, { highlight } from "@/components/SectionHeading";
 import { BlobPortrait, ConcentricArcs, DotCircle, DotWave } from "@/components/Decor";
 
@@ -195,9 +194,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         </section>
       )}
 
-      <div className="mx-auto max-w-6xl px-4 py-20">
-        <NewsletterForm source="home" />
-      </div>
     </>
   );
 }

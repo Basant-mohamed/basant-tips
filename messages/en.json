@@ -144,7 +144,11 @@
   },
   "footer": {
     "rights": "All rights reserved.",
-    "pillars": "Topics"
+    "pillars": "Topics",
+    "newsletterEyebrow": "Newsletter",
+    "newsletterTitle": "Get the <em>tips</em>",
+    "links": "Pages",
+    "follow": "Follow me"
   },
   "notFound": {
     "title": "This page doesn't exist",

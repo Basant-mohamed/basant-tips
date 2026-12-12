@@ -144,7 +144,11 @@
   },
   "footer": {
     "rights": "كل الحقوق محفوظة.",
-    "pillars": "المواضيع"
+    "pillars": "المواضيع",
+    "newsletterEyebrow": "النشرة",
+    "newsletterTitle": "خليك معانا في <em>النصايح</em>",
+    "links": "الصفحات",
+    "follow": "تابعني"
   },
   "notFound": {
     "title": "الصفحة دي مش موجودة",
