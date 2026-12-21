@@ -9,6 +9,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { homeTestimonials } from "@/content/testimonials";
 import JsonLd from "@/components/JsonLd";
+import SiteIntro from "@/components/SiteIntro";
 import "../globals.css";
 
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo", display: "swap" });
@@ -57,8 +58,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const t = await getTranslations({ locale, namespace: "meta" });
 
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${cairo.variable} ${kaushan.variable} ${ruqaa.variable}`}>
+    <html suppressHydrationWarning lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${cairo.variable} ${kaushan.variable} ${ruqaa.variable}`}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
+        <SiteIntro slogan={t("tagline")} />
         <JsonLd
           data={{
             "@context": "https://schema.org",

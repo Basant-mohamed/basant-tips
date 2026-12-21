@@ -1,3 +1,4 @@
+import CupIcon from "./CupIcon";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -28,7 +29,7 @@ export default function CourseCta({ course }: { course: Course }) {
           />
         </div>
         <div>
-          <p className="text-lg font-medium text-white/90">{t("home.ctaEyebrow")}</p>
+          <p className="text-lg font-medium text-white/90">{t("home.ctaEyebrow")} <CupIcon /></p>
           <h2 className="mt-4 text-4xl leading-tight font-black md:text-6xl md:leading-[1.15]">{t("home.ctaTitle")}</h2>
           <p className="mt-6 max-w-xl text-lg text-white/90">{t("home.ctaText")}</p>
           <div className="mt-9 flex flex-wrap gap-3">

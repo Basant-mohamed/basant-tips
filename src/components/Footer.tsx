@@ -1,3 +1,4 @@
+import CupIcon from "./CupIcon";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import NewsletterForm from "./NewsletterForm";
@@ -31,7 +32,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl items-end gap-8 px-4 md:grid-cols-2">
         <div className="rounded-3xl bg-white p-8 text-ink shadow-xl md:p-10">
           <Image src="/brand/logo-white-on-orange.jpg" alt="Basant's Tips" width={90} height={90} className="rounded-2xl shadow-lg" />
-          <p className="font-script mt-4 text-xl text-brand-deep">{t("meta.tagline")} ☕</p>
+          <p className="font-script mt-4 text-xl text-brand-deep">{t("meta.tagline")} <CupIcon /></p>
           <p className="mt-6 font-bold">{t("footer.follow")}</p>
           <SocialLinks className="mt-3 text-brand" />
         </div>

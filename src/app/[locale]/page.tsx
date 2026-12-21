@@ -1,3 +1,5 @@
+import CupIcon from "@/components/CupIcon";
+import { Fragment } from "react";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -35,9 +37,9 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <ConcentricArcs className="absolute inset-s-0 -bottom-24 -z-10 hidden h-auto w-40 md:block lg:w-54 rtl:-scale-x-100" />
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-14 pb-20 md:pt-20 lg:grid-cols-2">
           <div>
-            <p className="font-script text-2xl text-brand md:text-3xl">{tMeta("tagline")} ☕</p>
+            <p className="font-script text-2xl text-brand md:text-3xl">{tMeta("tagline")} <CupIcon /></p>
             <h1 className="mt-5 text-4xl leading-tight font-black md:text-6xl md:leading-[1.15]">{t.rich("heroTitle", highlight)}</h1>
-            <p className="mt-5 max-w-xl text-lg text-ink/75">{t("heroText")}</p>
+            <p className="mt-5 max-w-xl text-lg text-ink/75">{t("heroText")} <CupIcon className="text-brand" /></p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/courses" className="btn-gradient">
                 {t("ctaCourses")}
@@ -72,7 +74,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             panels={pillars.map((p) => {
               const related = allTips.filter((tip) => tip.pillar === p).slice(0, 3);
               return (
-                <>
+                <Fragment key={p}>
                   <div className="relative">
                     <Image
                       src={`/topics/${p}.jpg`}
@@ -121,7 +123,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                       </Link>
                     </div>
                   </div>
-                </>
+                </Fragment>
               );
             })}
           />
@@ -187,7 +189,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             <SectionHeading center eyebrow={t("testimonialsEyebrow")} title={t.rich("testimonialsTitle", highlight)} />
             <div className="mt-12">
               <TestimonialCarousel
-                dotLabel={t("testimonialsDot")}
+                dotLabel={t("testimonialsDot", { n: "{n}" })}
                 items={quotes.map((q, i) => ({ name: useSamples ? t("testimonialsSampleName", { n: i + 1 }) : q.name, role: q.role[locale], quote: q.quote[locale] }))}
                 sampleLabel={useSamples ? t("testimonialsSample") : undefined}
               />

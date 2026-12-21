@@ -23,7 +23,7 @@
   },
   "home": {
     "heroTitle": "Make your tech career <em>easier</em>",
-    "heroText": "Practical courses, workshops and tips from a tech lead with 10 years of experience. All knowledge in a small cup of tips ☕",
+    "heroText": "Practical courses, workshops and tips from a tech lead with 10 years of experience. All knowledge in a small cup of tips",
     "ctaCourses": "Browse courses",
     "ctaYoutube": "YouTube channel",
     "pillarsEyebrow": "Topics",
@@ -67,7 +67,7 @@
     "videosEyebrow": "YouTube",
     "videosTitle": "Latest <em>videos</em>",
     "videosMore": "All videos on YouTube",
-    "ctaEyebrow": "Start learning today ☕",
+    "ctaEyebrow": "Start learning today",
     "ctaTitle": "Write clean code that's easy to change",
     "ctaText": "My Object-Oriented Programming & SOLID course takes you step by step through practical examples, explained in Arabic, at your own pace.",
     "testimonialsEyebrow": "Testimonials",
@@ -116,7 +116,7 @@
     "lead": "I'm Basant Mohamed, a tech lead and the founder of Basant's Tips.",
     "p1": "I've worked in software development for over 10 years, designing, building and shipping real systems, and today I lead a tech team.",
     "p2": "I started Basant's Tips to share what I've learned in a simple way, in Arabic. My goal is to make the road easier for every junior developer than it was for me.",
-    "p3": "Here you'll find courses, workshops and tips on front-end, clean code and career growth, all with a cup of coffee ☕",
+    "p3": "Here you'll find courses, workshops and tips on front-end, clean code and career growth, all with a cup of coffee",
     "missionTitle": "Mission",
     "mission": "Make tech careers easier by sharing knowledge and experience."
   },
@@ -139,7 +139,7 @@
     "text": "Subscribe to get new tips, courses and workshops.",
     "placeholder": "Your email",
     "button": "Subscribe",
-    "done": "You're subscribed! Your first tip is on its way ☕"
+    "done": "You're subscribed! Your first tip is on its way"
   },
   "errors": {
     "name": "Please enter your name (at least 2 letters).",

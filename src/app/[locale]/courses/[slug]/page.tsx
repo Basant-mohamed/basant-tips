@@ -1,3 +1,4 @@
+import CupIcon from "@/components/CupIcon";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -111,7 +112,7 @@ export default async function CoursePage({ params }: PageProps<"/[locale]/course
           <ul className="mt-4 space-y-3">
             {course.audience[locale].map((a) => (
               <li key={a} className="flex gap-3">
-                <span className="mt-1 text-brand" aria-hidden="true">☕</span>
+                <CupIcon className="mt-0.5 shrink-0 text-brand" />
                 <span>{a}</span>
               </li>
             ))}

@@ -67,8 +67,8 @@ export const sampleTestimonials: Testimonial[] = [
     name: "Example student 5",
     role: { ar: "مثال: متابع على يوتيوب", en: "Example: YouTube subscriber" },
     quote: {
-      ar: "فيديوهات قصيرة ومفيدة، بتفرج عليها مع قهوة الصبح ☕",
-      en: "Short, useful videos. I watch them with my morning coffee ☕",
+      ar: "فيديوهات قصيرة ومفيدة، بتفرج عليها مع قهوة الصبح",
+      en: "Short, useful videos. I watch them with my morning coffee",
     },
   },
 ];
