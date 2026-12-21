@@ -11,6 +11,9 @@ next-env.d.ts
 .env*
 !.env.example
 
+# local content saved by the admin panel when no database is connected
+.data/
+
 # logs
 *.log
 

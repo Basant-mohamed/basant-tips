@@ -5,7 +5,7 @@ import NewsletterForm from "./NewsletterForm";
 import SocialLinks from "./SocialLinks";
 
 /** Footer in the style of the template's "Contact us" area: a wavy orange band with white cards on top. */
-export default function Footer() {
+export default function Footer({ tagline }: { tagline: string }) {
   const t = useTranslations();
   return (
     <footer className="relative isolate mt-auto overflow-hidden pt-24 text-white">
@@ -32,7 +32,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl items-end gap-8 px-4 md:grid-cols-2">
         <div className="rounded-3xl bg-white p-8 text-ink shadow-xl md:p-10">
           <Image src="/brand/logo-white-on-orange.jpg" alt="Basant's Tips" width={90} height={90} className="rounded-2xl shadow-lg" />
-          <p className="font-script mt-4 text-xl text-brand-deep"><WithCup>{t("meta.tagline")}</WithCup></p>
+          <p className="font-script mt-4 text-xl text-brand-deep"><WithCup>{tagline}</WithCup></p>
           <p className="mt-6 font-bold">{t("footer.follow")}</p>
           <SocialLinks className="mt-3 text-brand" />
         </div>

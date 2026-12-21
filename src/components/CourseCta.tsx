@@ -6,7 +6,19 @@ import type { Course } from "@/content/courses";
 import type { Locale } from "@/i18n/routing";
 
 /** Full-width wavy orange band promoting one course: framed course image on one side, text and buttons on the other. */
-export default function CourseCta({ course }: { course: Course }) {
+export default function CourseCta({
+  course,
+  eyebrow,
+  title,
+  text,
+  image,
+}: {
+  course: Course;
+  eyebrow: string;
+  title: string;
+  text: string;
+  image: string;
+}) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
 
@@ -20,7 +32,7 @@ export default function CourseCta({ course }: { course: Course }) {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-28 md:py-40 lg:grid-cols-[5fr_6fr]">
         <div className="mx-auto w-full max-w-md lg:max-w-none">
           <Image
-            src={course.image ?? "/brand/icon-cup-orange.jpg"}
+            src={image}
             alt={course.title[locale]}
             width={750}
             height={422}
@@ -29,9 +41,9 @@ export default function CourseCta({ course }: { course: Course }) {
           />
         </div>
         <div>
-          <p className="text-lg font-medium text-white/90"><WithCup>{t("home.ctaEyebrow")}</WithCup></p>
-          <h2 className="mt-4 text-4xl leading-tight font-black md:text-6xl md:leading-[1.15]">{t("home.ctaTitle")}</h2>
-          <p className="mt-6 max-w-xl text-lg text-white/90">{t("home.ctaText")}</p>
+          <p className="text-lg font-medium text-white/90"><WithCup>{eyebrow}</WithCup></p>
+          <h2 className="mt-4 text-4xl leading-tight font-black md:text-6xl md:leading-[1.15]">{title}</h2>
+          <p className="mt-6 max-w-xl text-lg text-white/90">{text}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a
               href={course.udemyUrl}

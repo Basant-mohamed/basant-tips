@@ -8,6 +8,7 @@ import { alternates, siteUrl, social } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { homeTestimonials } from "@/content/testimonials";
+import { getLanding } from "@/lib/content/landing";
 import JsonLd from "@/components/JsonLd";
 import SiteIntro from "@/components/SiteIntro";
 import "../globals.css";
@@ -56,11 +57,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "meta" });
+  const landing = await getLanding();
+  const tagline = landing.hero.tagline[locale] || t("tagline");
 
   return (
     <html suppressHydrationWarning lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${cairo.variable} ${kaushan.variable} ${ruqaa.variable}`}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
-        <SiteIntro slogan={t("tagline")} />
+        <SiteIntro slogan={tagline} />
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -95,11 +98,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           }}
         />
         <NextIntlClientProvider>
-          <Header showTestimonials={homeTestimonials().quotes.length > 0} />
+          <Header showTestimonials={homeTestimonials(landing.testimonials).quotes.length > 0} />
           <main id="main" className="flex-1 pt-20">
             {children}
           </main>
-          <Footer />
+          <Footer tagline={tagline} />
         </NextIntlClientProvider>
       </body>
     </html>
