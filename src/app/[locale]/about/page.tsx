@@ -1,4 +1,4 @@
-import CupIcon from "@/components/CupIcon";
+import { WithCup } from "@/components/CupIcon";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -53,7 +53,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
             <p>{t("about.p1")}</p>
             <p>{t("about.p2")}</p>
             <p>
-              {t("about.p3")} <CupIcon className="text-brand" />
+              <WithCup className="text-brand">{t("about.p3")}</WithCup>
             </p>
           </div>
 

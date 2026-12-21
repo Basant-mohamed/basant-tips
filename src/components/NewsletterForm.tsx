@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import type React from "react";
-import CupIcon from "./CupIcon";
+import { WithCup } from "./CupIcon";
 import { useTranslations } from "next-intl";
 import { subscribe, type FormState } from "@/lib/actions";
 
@@ -30,7 +30,7 @@ export default function NewsletterForm({
         <p className="mt-3 text-ink/70">{text ?? t("newsletter.text")}</p>
         {state.ok ? (
           <p role="status" className="mt-6 rounded-xl bg-cream p-4 font-semibold text-brand-deep">
-            {t("newsletter.done")} <CupIcon />
+            <WithCup>{t("newsletter.done")}</WithCup>
           </p>
         ) : (
           <form action={action} className="mt-6 flex flex-col gap-4">
@@ -69,7 +69,7 @@ export default function NewsletterForm({
       <p className="mt-2 text-white/90">{text ?? t("newsletter.text")}</p>
       {state.ok ? (
         <p role="status" className="mt-6 rounded-xl bg-white/15 p-4 font-semibold">
-          {t("newsletter.done")} <CupIcon />
+          <WithCup>{t("newsletter.done")}</WithCup>
         </p>
       ) : (
         <form action={action} className="mt-6 flex flex-col gap-3 sm:flex-row">
