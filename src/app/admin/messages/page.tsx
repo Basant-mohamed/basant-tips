@@ -1,5 +1,5 @@
 import { requireAdmin } from "@/lib/admin/auth";
-import { getMessages } from "@/lib/admin/messages";
+import { getMessages, TOPIC_LABELS } from "@/lib/admin/messages";
 import { storeKind } from "@/lib/content/store";
 import AdminHeader from "@/components/admin/AdminHeader";
 import MessageActions from "@/components/admin/MessageActions";
@@ -49,6 +49,7 @@ export default async function MessagesPage() {
                     <p className="font-bold">
                       {m.name}
                       {!m.read && <span className="ms-2 rounded-full bg-brand px-2 py-0.5 text-xs text-white">New</span>}
+                      {m.topic && <span className="ms-2 rounded-full bg-sand px-2 py-0.5 text-xs">{TOPIC_LABELS[m.topic]}</span>}
                     </p>
                     <a href={`mailto:${m.email}`} className="text-sm text-brand-deep hover:underline" dir="ltr">
                       {m.email}

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
-type Key = "home" | "topics" | "course" | "videos" | "testimonials" | "contact" | "courses" | "workshops" | "tips" | "about";
+type Key = "home" | "topics" | "course" | "videos" | "testimonials" | "contact" | "courses" | "workshops" | "tips" | "about" | "work";
 type Item = { key: Key; href: string | { pathname: "/"; hash: string } };
 
 /** Like the template: the main links jump to sections of the home page; the other pages sit under "Pages". */
@@ -18,7 +18,10 @@ function menu(showTestimonials: boolean) {
     section("videos"),
     ...(showTestimonials ? [section("testimonials")] : []),
   ];
-  const pages: Item[] = (["courses", "workshops", "tips", "about"] as const).map((key) => ({ key, href: `/${key}` }));
+  const pages: Item[] = [
+    ...(["courses", "workshops", "tips", "about"] as const).map((key) => ({ key, href: `/${key}` })),
+    { key: "work", href: "/work-with-me" },
+  ];
   const contact: Item = { key: "contact", href: "/contact" };
   return { main, pages, contact };
 }

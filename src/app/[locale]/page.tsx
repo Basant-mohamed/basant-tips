@@ -25,6 +25,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale);
   const t = await getTranslations("home");
   const tMeta = await getTranslations("meta");
+  const tWork = await getTranslations("work");
   const videos = await getLatestVideos(6);
   const landing = await getLanding();
   const featured = courses.find((c) => c.slug === landing.course.slug) ?? courses.find((c) => c.featured);
@@ -204,6 +205,16 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           </ul>
         </section>
       )}
+
+      {/* Work with me */}
+      <section className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6 px-4 py-20">
+          <SectionHeading eyebrow={tWork("homeEyebrow")} title={tWork.rich("homeTitle", highlight)} text={tWork("homeText")} />
+          <Link href="/work-with-me" className="btn-gradient">
+            {tWork("homeCta")}
+          </Link>
+        </div>
+      </section>
 
       {/* Testimonials: shown once there are quotes in src/content/testimonials.ts */}
       {quotes.length > 0 && (

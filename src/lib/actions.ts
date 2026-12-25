@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from "zod";
-import { saveMessage } from "@/lib/admin/messages";
+import { saveMessage, TOPICS, TOPIC_LABELS, type Topic } from "@/lib/admin/messages";
 
 export type FormState = { ok: boolean; error?: "name" | "email" | "message" | "server" };
 
@@ -59,11 +59,13 @@ export async function sendContact(_prev: FormState, formData: FormData): Promise
   const { name, email, message } = parsed.data;
   const locale = String(formData.get("locale") ?? "").slice(0, 5);
 
-  const emailed = await emailContact(name, email, message);
+  const topic = TOPICS.find((t) => t === formData.get("topic"));
+
+  const emailed = await emailContact(name, email, message, topic);
 
   let saved = false;
   try {
-    await saveMessage({ name, email, message, locale, emailed });
+    await saveMessage({ name, email, message, topic, locale, emailed });
     saved = true;
   } catch (e) {
     console.error("[contact] could not save the message", e);
@@ -77,7 +79,7 @@ export async function sendContact(_prev: FormState, formData: FormData): Promise
   return { ok: false, error: "server" };
 }
 
-async function emailContact(name: string, email: string, message: string): Promise<boolean> {
+async function emailContact(name: string, email: string, message: string, topic?: Topic): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   if (!key || !to) return false;
@@ -89,7 +91,7 @@ async function emailContact(name: string, email: string, message: string): Promi
         from: process.env.CONTACT_FROM_EMAIL || "Basant's Tips <onboarding@resend.dev>",
         to: [to],
         reply_to: email,
-        subject: `Basant's Tips: message from ${name}`,
+        subject: `Basant's Tips: ${topic ? `${TOPIC_LABELS[topic]} request` : "message"} from ${name}`,
         text: `${name} <${email}>\n\n${message}`,
       }),
     });

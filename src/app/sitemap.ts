@@ -3,7 +3,7 @@ import { courses } from "@/content/courses";
 import { getTips, getTipSlugs } from "@/lib/tips";
 import { url } from "@/lib/site";
 
-const pages = ["", "/courses", "/workshops", "/tips", "/about", "/contact"];
+const pages = ["", "/courses", "/workshops", "/tips", "/about", "/work-with-me", "/contact"];
 
 function entry(path: string, lastModified?: string): MetadataRoute.Sitemap[number] {
   return {

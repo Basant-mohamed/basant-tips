@@ -6,6 +6,8 @@ export type ContactMessage = {
   name: string;
   email: string;
   message: string;
+  /** Set for requests from the "Work with me" page. */
+  topic?: Topic;
   /** Page language the message was sent from. */
   locale: string;
   createdAt: string;
@@ -13,6 +15,10 @@ export type ContactMessage = {
   /** Whether the email copy reached Resend. */
   emailed: boolean;
 };
+
+export const TOPICS = ["mentoring", "training", "talk"] as const;
+export type Topic = (typeof TOPICS)[number];
+export const TOPIC_LABELS: Record<Topic, string> = { mentoring: "1:1 mentoring", training: "Team training", talk: "Talk / interview" };
 
 const KEY = "contact-messages";
 

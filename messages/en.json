@@ -19,7 +19,8 @@
     "course": "Course",
     "videos": "Videos",
     "testimonials": "Testimonials",
-    "pages": "Pages"
+    "pages": "Pages",
+    "work": "Work with me"
   },
   "home": {
     "heroTitle": "Make your tech career <em>easier</em>",
@@ -162,5 +163,50 @@
   "notFound": {
     "title": "This page doesn't exist",
     "back": "Back to home"
+  },
+  "work": {
+    "title": "Work with me",
+    "metaDescription": "1:1 mentoring, team training and talks in Arabic or English with a tech lead.",
+    "intro": "Mentoring, training for your team, or a talk for your community, in Arabic or English.",
+    "eyebrow": "How I can help",
+    "heading": "Pick what you <em>need</em>",
+    "ask": "Ask about this",
+    "formTitle": "Send a <em>request</em>",
+    "formText": "Tell me about your goal and timing. I'll reply by email.",
+    "topic": "What are you interested in?",
+    "messageHint": "Your goal, level or team size, and preferred timing.",
+    "homeEyebrow": "Work with me",
+    "homeTitle": "Want help that fits <em>you</em>?",
+    "homeText": "Mentoring, team training and talks.",
+    "homeCta": "See how",
+    "offers": {
+      "mentoring": {
+        "title": "1:1 mentoring",
+        "text": "Personal sessions for junior and mid-level developers.",
+        "points": [
+          "Career path and next steps",
+          "Code review on your own projects",
+          "Interview preparation"
+        ]
+      },
+      "training": {
+        "title": "Team training",
+        "text": "Practical training for companies and teams.",
+        "points": [
+          "React and front-end practices",
+          "Clean code and SOLID on real code",
+          "Adapted to your team's level"
+        ]
+      },
+      "talk": {
+        "title": "Talks and interviews",
+        "text": "For meetups, communities, universities and podcasts.",
+        "points": [
+          "Starting a career in software",
+          "Writing code others can maintain",
+          "Growing into a tech lead"
+        ]
+      }
+    }
   }
 }
