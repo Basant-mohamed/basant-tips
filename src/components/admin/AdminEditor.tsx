@@ -12,6 +12,7 @@ const tabs = [
   { id: "course", label: "Featured course" },
   { id: "topics", label: "Topics" },
   { id: "testimonials", label: "Testimonials" },
+  { id: "about", label: "About page" },
 ] as const;
 type Tab = (typeof tabs)[number]["id"];
 
@@ -194,6 +195,66 @@ export default function AdminEditor({ initial, images, courses }: { initial: Lan
             + Add a review
           </button>
         </Card>
+      )}
+
+      {tab === "about" && (
+        <>
+          <Card title="Your story">
+            <BothField label="First paragraph" multiline value={data.about.p1} onChange={(v) => set(["about", "p1"], v)} />
+            <BothField label="Second paragraph" multiline value={data.about.p2} onChange={(v) => set(["about", "p2"], v)} />
+            <BothField label="Third paragraph" multiline value={data.about.p3} onChange={(v) => set(["about", "p3"], v)} />
+          </Card>
+          <Card title="Highlights" note="Roles, projects and achievements, newest first. The section shows once there is at least one.">
+            {data.about.highlights.map((h, i) => (
+              <div key={i} className="rounded-2xl border border-sand p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <strong>Highlight {i + 1}</strong>
+                  <div className="flex gap-2 text-sm font-semibold">
+                    <SmallButton disabled={i === 0} onClick={() => set(["about", "highlights"], move(data.about.highlights, i, i - 1))}>
+                      ↑ Up
+                    </SmallButton>
+                    <SmallButton
+                      disabled={i === data.about.highlights.length - 1}
+                      onClick={() => set(["about", "highlights"], move(data.about.highlights, i, i + 1))}
+                    >
+                      ↓ Down
+                    </SmallButton>
+                    <SmallButton
+                      danger
+                      onClick={() => {
+                        if (confirm(`Remove highlight ${i + 1}?`))
+                          set(["about", "highlights"], data.about.highlights.filter((_, j) => j !== i));
+                      }}
+                    >
+                      Remove
+                    </SmallButton>
+                  </div>
+                </div>
+                <div className="mt-4 space-y-4">
+                  <label className="block">
+                    <span className="text-sm font-bold">When (e.g. 2022 – now)</span>
+                    <input
+                      dir="ltr"
+                      value={h.when}
+                      onChange={(e) => set(["about", "highlights", i, "when"], e.target.value)}
+                      className="mt-1 w-full rounded-xl bg-cream px-4 py-2.5"
+                    />
+                  </label>
+                  <BothField label="Title" value={h.title} onChange={(v) => set(["about", "highlights", i, "title"], v)} />
+                  <BothField label="Short description" multiline value={h.text} onChange={(v) => set(["about", "highlights", i, "text"], v)} />
+                </div>
+              </div>
+            ))}
+            <button
+              type="button"
+              disabled={data.about.highlights.length >= 12}
+              onClick={() => set(["about", "highlights"], [...data.about.highlights, { when: "", title: { ar: "", en: "" }, text: { ar: "", en: "" } }])}
+              className="btn-outline"
+            >
+              + Add a highlight
+            </button>
+          </Card>
+        </>
       )}
 
       {/* Save bar */}

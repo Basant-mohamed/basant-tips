@@ -43,6 +43,12 @@ export const landingSchema = z.object({
     image: imagePath,
   }),
   topics: z.object({ "front-end": topicSchema, "code-quality": topicSchema, career: topicSchema }),
+  about: z.object({
+    p1: both(600),
+    p2: both(600),
+    p3: both(600),
+    highlights: z.array(z.object({ when: text(30), title: both(100).refine((t) => t.ar || t.en, "Every highlight needs a title"), text: both(300) })).max(12),
+  }),
   testimonials: z
     .array(z.object({ name: text(60).min(1, "Every review needs a name"), role: both(80), quote: z.object({ ar: text(600), en: text(600) }) }))
     .max(30),
@@ -81,6 +87,12 @@ export function defaultLanding(): Landing {
         },
       ]),
     ) as Landing["topics"],
+    about: {
+      p1: pair((m) => m.about.p1),
+      p2: pair((m) => m.about.p2),
+      p3: pair((m) => m.about.p3),
+      highlights: [],
+    },
     testimonials: fileTestimonials.map((q) => ({ name: q.name, role: q.role, quote: q.quote })),
   };
 }

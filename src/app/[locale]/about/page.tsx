@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { alternates } from "@/lib/site";
+import { alternates, social } from "@/lib/site";
+import { getLanding } from "@/lib/content/landing";
+import type { Locale } from "@/i18n/routing";
 import PageHeader from "@/components/PageHeader";
 import SocialLinks from "@/components/SocialLinks";
 import SectionHeading, { highlight } from "@/components/SectionHeading";
@@ -22,6 +24,8 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
+  const { about } = await getLanding();
+  const pick = (p: Record<Locale, string>) => p[locale as Locale] || p.en || p.ar;
 
   const info = [
     { icon: "10+", title: t("about.experienceTitle"), text: t("about.experience") },
@@ -48,11 +52,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         <div>
           <SectionHeading eyebrow={t("about.eyebrow")} title={t.rich("about.heading", highlight)} />
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/75">
-            <p>{t("about.p1")}</p>
-            <p>{t("about.p2")}</p>
-            <p>
-              {t("about.p3")}
-            </p>
+            {[about.p1, about.p2, about.p3].map((p, i) => pick(p) && <p key={i}>{pick(p)}</p>)}
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
@@ -72,13 +72,33 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-6">
-            <Link href="/contact" className="btn-gradient">
-              {t("nav.contact")}
+            <Link href="/work-with-me" className="btn-gradient">
+              {t("nav.work")}
             </Link>
+            <a href={social.linkedin} target="_blank" rel="noopener noreferrer" className="btn-outline">
+              {t("about.linkedin")}
+            </a>
             <SocialLinks className="text-brand-deep" />
           </div>
         </div>
       </section>
+
+      {about.highlights.length > 0 && (
+        <section className="border-t border-line bg-cream py-20">
+          <div className="mx-auto max-w-3xl px-4">
+            <SectionHeading title={t("about.highlights")} />
+            <ol className="mt-10 space-y-8 border-s-2 border-line ps-6">
+              {about.highlights.map((h, i) => (
+                <li key={i}>
+                  {h.when && <p className="text-sm font-bold text-brand" dir="auto">{h.when}</p>}
+                  <h3 className="mt-1 text-lg font-bold">{pick(h.title)}</h3>
+                  {pick(h.text) && <p className="mt-1 text-muted">{pick(h.text)}</p>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
     </>
   );
 }
