@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { endSession, passwordMatches, requireAdmin, startSession } from "@/lib/admin/auth";
 import { LANDING_TAG, landingSchema, saveLanding } from "@/lib/content/landing";
 import { updateMessages } from "@/lib/admin/messages";
+import { writeDoc } from "@/lib/content/store";
+import { mergeTips, savedTips, tipSchema, TIPS_KEY, TIPS_TAG } from "@/lib/tips";
 
 export type LoginState = { error?: string };
 
@@ -48,6 +50,42 @@ export async function saveContent(_prev: SaveState, formData: FormData): Promise
   updateTag(LANDING_TAG);
   revalidatePath("/", "layout");
   return { ok: true, at: Date.now() };
+}
+
+function refreshTips() {
+  updateTag(TIPS_TAG);
+  revalidatePath("/", "layout");
+  revalidatePath("/sitemap.xml");
+}
+
+/** Saves a tip as a draft or published. `original` is the slug being edited, empty for a new tip. */
+export async function saveTip(input: unknown, original: string): Promise<{ error?: string; slug?: string }> {
+  await requireAdmin();
+  const parsed = tipSchema.safeParse(input);
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0];
+    return { error: `${issue.path.join(" › ")}: ${issue.message}` };
+  }
+  const tip = parsed.data;
+  try {
+    const saved = await savedTips();
+    if (original && original !== tip.slug) return { error: "The address of a saved tip can't change." };
+    if (!original && mergeTips(saved).some((t) => t.slug === tip.slug))
+      return { error: "Another tip already uses this address." };
+    await writeDoc(TIPS_KEY, [...saved.filter((t) => t.slug !== tip.slug), tip]);
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Saving failed." };
+  }
+  refreshTips();
+  return { slug: tip.slug };
+}
+
+/** Removes a tip written in the panel; a built-in tip goes back to its original text. */
+export async function deleteTip(slug: string) {
+  await requireAdmin();
+  await writeDoc(TIPS_KEY, (await savedTips()).filter((t) => t.slug !== slug));
+  refreshTips();
+  redirect("/admin/tips");
 }
 
 /** Messages page: mark one message read/unread, or delete it. */

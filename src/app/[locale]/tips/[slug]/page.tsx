@@ -11,10 +11,10 @@ import { alternates, siteUrl, url } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import NewsletterForm from "@/components/NewsletterForm";
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return routing.locales.flatMap((locale) => getTipSlugs().map((slug) => ({ locale, slug })));
+// Tips published from the admin panel after the build are rendered on their first visit.
+export async function generateStaticParams() {
+  const slugs = await getTipSlugs();
+  return routing.locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/tips/[slug]">): Promise<Metadata> {
@@ -35,7 +35,7 @@ export default async function TipPage({ params }: PageProps<"/[locale]/tips/[slu
   const tip = await getTip(locale, slug);
   if (!tip) notFound();
   const t = await getTranslations();
-  const related = getRelatedTips(locale, slug, tip.meta.pillar);
+  const related = await getRelatedTips(locale, slug, tip.meta.pillar);
   // The course on the same topic, or the featured one when there is none.
   const course = courses.find((c) => c.pillar === tip.meta.pillar) ?? courses.find((c) => c.featured);
 

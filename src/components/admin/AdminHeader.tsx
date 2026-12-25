@@ -3,7 +3,7 @@ import Link from "next/link";
 import { logout } from "@/app/admin/actions";
 import { unreadCount } from "@/lib/admin/messages";
 
-export default async function AdminHeader({ active }: { active: "landing" | "messages" }) {
+export default async function AdminHeader({ active }: { active: "landing" | "tips" | "messages" }) {
   const unread = await unreadCount();
   const tab = (on: boolean) => `rounded-full px-3 py-1.5 ${on ? "bg-white/20" : "hover:bg-white/15"}`;
   return (
@@ -13,6 +13,9 @@ export default async function AdminHeader({ active }: { active: "landing" | "mes
           <Image src="/brand/logo-white.png" alt="Basant's Tips" width={90} height={47} className="me-3" />
           <Link href="/admin" className={tab(active === "landing")}>
             Landing page
+          </Link>
+          <Link href="/admin/tips" className={tab(active === "tips")}>
+            Tips
           </Link>
           <Link href="/admin/messages" className={`${tab(active === "messages")} flex items-center gap-2`}>
             Messages

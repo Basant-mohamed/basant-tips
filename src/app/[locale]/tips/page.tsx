@@ -17,7 +17,7 @@ export default async function TipsPage({ params }: PageProps<"/[locale]/tips">) 
   const { locale } = (await params) as { locale: Locale };
   setRequestLocale(locale);
   const t = await getTranslations();
-  const tips = getTips(locale);
+  const tips = await getTips(locale);
   const pillars = ["front-end", "code-quality", "career"] as const;
   return (
     <>

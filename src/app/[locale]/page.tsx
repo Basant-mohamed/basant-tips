@@ -29,7 +29,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const videos = await getLatestVideos(6);
   const landing = await getLanding();
   const featured = courses.find((c) => c.slug === landing.course.slug) ?? courses.find((c) => c.featured);
-  const allTips = getTips(locale);
+  const allTips = await getTips(locale);
   const { quotes, samples: useSamples } = homeTestimonials(landing.testimonials);
   const hero = landing.hero;
   const pick = (v: { ar: string; en: string }, fallback: string) => v[locale] || fallback;
