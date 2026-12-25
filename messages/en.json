@@ -111,7 +111,9 @@
     "intro": "Short, practical articles on front-end, code quality and career growth.",
     "read": "Read",
     "back": "All tips",
-    "all": "All"
+    "all": "All",
+    "related": "Keep reading",
+    "course": "Go further with a course"
   },
   "about": {
     "title": "About",

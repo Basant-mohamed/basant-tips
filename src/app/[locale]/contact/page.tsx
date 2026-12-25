@@ -17,28 +17,16 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   setRequestLocale(locale);
   const t = await getTranslations();
 
-  const stats = [
-    { value: "+500", label: t("home.statsStudents") },
-    { value: "+128", label: t("home.statsVideos") },
-    { value: "+2000", label: t("home.statsFollowers") },
-    { value: "10+", label: t("contact.years") },
-  ];
-
   return (
     <>
       <PageHeader title={t("contact.title")} intro={t("contact.intro")} />
       <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 py-20 lg:grid-cols-[2fr_3fr]">
         <aside>
           <SectionHeading eyebrow={t("contact.eyebrow")} title={t.rich("contact.formTitle", highlight)} text={t("contact.intro")} />
-          <dl className="mt-10 grid grid-cols-2 gap-4">
-            {stats.map((s) => (
-              <div key={s.label} className="rounded-xl border border-line bg-white p-5 text-center">
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="text-3xl font-bold text-brand" dir="ltr">{s.value}</dd>
-                <dd className="mt-1 text-sm font-semibold text-ink/65">{s.label}</dd>
-              </div>
-            ))}
-          </dl>
+          <p className="mt-10 flex items-center gap-4 rounded-xl border border-line bg-white p-5">
+            <span className="text-3xl font-bold text-brand" dir="ltr">10+</span>
+            <span className="font-semibold text-ink/65">{t("contact.years")}</span>
+          </p>
           <div className="mt-10">
             <p className="mb-4 font-bold">{t("contact.follow")}</p>
             <SocialLinks className="text-brand-deep" />

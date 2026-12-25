@@ -28,6 +28,12 @@ export function getTips(locale: Locale): TipMeta[] {
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
+/** Other tips to read next: same topic first, then the newest. */
+export function getRelatedTips(locale: Locale, slug: string, pillar: Pillar, count = 2): TipMeta[] {
+  const others = getTips(locale).filter((t) => t.slug !== slug);
+  return [...others.filter((t) => t.pillar === pillar), ...others.filter((t) => t.pillar !== pillar)].slice(0, count);
+}
+
 export function getTipSlugs(): string[] {
   return [...new Set(fs.readdirSync(dir).map((f) => f.split(".")[0]))];
 }

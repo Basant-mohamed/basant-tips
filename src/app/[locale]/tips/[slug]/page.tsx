@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
-import { getTip, getTipSlugs } from "@/lib/tips";
+import { getRelatedTips, getTip, getTipSlugs } from "@/lib/tips";
+import { courses } from "@/content/courses";
+import TipCard from "@/components/TipCard";
+import CourseCard from "@/components/CourseCard";
 import { alternates, siteUrl, url } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import NewsletterForm from "@/components/NewsletterForm";
@@ -32,6 +35,9 @@ export default async function TipPage({ params }: PageProps<"/[locale]/tips/[slu
   const tip = await getTip(locale, slug);
   if (!tip) notFound();
   const t = await getTranslations();
+  const related = getRelatedTips(locale, slug, tip.meta.pillar);
+  // The course on the same topic, or the featured one when there is none.
+  const course = courses.find((c) => c.pillar === tip.meta.pillar) ?? courses.find((c) => c.featured);
 
   return (
     <>
@@ -67,12 +73,36 @@ export default async function TipPage({ params }: PageProps<"/[locale]/tips/[slu
         <h1 className="mt-2 text-3xl font-extrabold md:text-4xl">{tip.meta.title}</h1>
         <time dateTime={tip.meta.date} className="mt-2 block text-ink/50">{tip.meta.date}</time>
         <div
-          className="prose prose-lg mt-8 max-w-none prose-headings:font-extrabold prose-a:text-brand prose-pre:bg-ink prose-code:before:content-none prose-code:after:content-none prose-code:rounded prose-code:bg-sand prose-code:px-1"
+          className="prose prose-lg mt-8 max-w-none prose-headings:font-extrabold prose-a:text-brand prose-pre:bg-ink prose-code:before:content-none prose-code:after:content-none prose-code:rounded prose-code:bg-sand prose-code:px-1 [&_pre]:text-left [&_pre]:[direction:ltr] [&_pre_code]:bg-transparent [&_pre_code]:p-0"
           dangerouslySetInnerHTML={{ __html: tip.html }}
         />
       </article>
       <div className="mx-auto max-w-3xl px-4 pb-16">
         <NewsletterForm source={`tip-${slug}`} />
+      </div>
+      <div className="border-t border-line bg-cream">
+        <div className="mx-auto max-w-3xl space-y-14 px-4 py-16">
+          {related.length > 0 && (
+            <section>
+              <h2 className="text-2xl font-bold">{t("tips.related")}</h2>
+              <ul className="mt-6 grid gap-5 sm:grid-cols-2">
+                {related.map((r) => (
+                  <li key={r.slug} className="grid">
+                    <TipCard tip={r} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {course && (
+            <section>
+              <h2 className="text-2xl font-bold">{t("tips.course")}</h2>
+              <div className="mt-6 max-w-md">
+                <CourseCard course={course} />
+              </div>
+            </section>
+          )}
+        </div>
       </div>
     </>
   );
