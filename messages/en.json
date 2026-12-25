@@ -155,7 +155,8 @@
     "name": "Please enter your name (at least 2 letters).",
     "email": "Please enter a valid email.",
     "message": "Please write a message (at least 10 characters).",
-    "server": "Something went wrong. Please try again shortly."
+    "server": "Something went wrong. Please try again shortly.",
+    "rate": "Too many tries. Please wait a few minutes and try again."
   },
   "footer": {
     "rights": "All rights reserved.",
@@ -237,7 +238,8 @@
         "title": "When you send a message or a request",
         "text": [
           "We keep your name, email address, message, the offer you asked about, the site language and the date.",
-          "We use it only to reply to you."
+          "We use it only to reply to you.",
+          "To stop abuse, we briefly count sends per visitor using a scrambled form of the IP address, deleted within 15 minutes."
         ]
       },
       {

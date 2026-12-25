@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { endSession, passwordMatches, requireAdmin, startSession } from "@/lib/admin/auth";
 import { LANDING_TAG, landingSchema, saveLanding } from "@/lib/content/landing";
 import { updateMessages } from "@/lib/admin/messages";
+import { clearAttempts, tooMany } from "@/lib/rate-limit";
 import { removeSubscriber } from "@/lib/admin/subscribers";
 import { writeDoc } from "@/lib/content/store";
 import { mergeTips, savedTips, tipSchema, TIPS_KEY, TIPS_TAG } from "@/lib/tips";
@@ -12,12 +13,15 @@ import { mergeTips, savedTips, tipSchema, TIPS_KEY, TIPS_TAG } from "@/lib/tips"
 export type LoginState = { error?: string };
 
 export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  // Five tries per visitor in 15 minutes; a correct password resets the count.
+  if (await tooMany("login", 5, 900)) return { error: "Too many tries. Wait 15 minutes and try again." };
   const password = String(formData.get("password") ?? "");
   if (!passwordMatches(password)) {
     // Slow down guessing a little.
     await new Promise((r) => setTimeout(r, 800));
     return { error: "Wrong password." };
   }
+  await clearAttempts("login");
   await startSession();
   redirect("/admin");
 }

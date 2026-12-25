@@ -60,7 +60,7 @@ export async function writeDoc(key: string, value: unknown): Promise<void> {
 
 /* ---------- Lists (newest first), used for contact messages ---------- */
 
-async function redis(command: (string | number)[]) {
+export async function redisCommand(command: (string | number)[]) {
   const res = await fetch(url!, {
     method: "POST",
     headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
@@ -74,8 +74,8 @@ async function redis(command: (string | number)[]) {
 /** Adds an item at the front of a list, keeping at most `max` items. */
 export async function listPush(key: string, item: unknown, max = 1000): Promise<void> {
   if (storeKind === "redis") {
-    await redis(["LPUSH", key, JSON.stringify(item)]);
-    await redis(["LTRIM", key, 0, max - 1]);
+    await redisCommand(["LPUSH", key, JSON.stringify(item)]);
+    await redisCommand(["LTRIM", key, 0, max - 1]);
     return;
   }
   if (storeKind === "local") {
@@ -88,7 +88,7 @@ export async function listPush(key: string, item: unknown, max = 1000): Promise<
 
 export async function listAll(key: string): Promise<unknown[]> {
   if (storeKind === "redis") {
-    const raw = (await redis(["LRANGE", key, 0, -1])) as string[] | null;
+    const raw = (await redisCommand(["LRANGE", key, 0, -1])) as string[] | null;
     return (raw ?? []).map((s) => JSON.parse(s));
   }
   if (storeKind === "local") {
@@ -101,8 +101,8 @@ export async function listAll(key: string): Promise<unknown[]> {
 /** Replaces the whole list (for marking as read and deleting; the list is small). */
 export async function listReplace(key: string, items: unknown[]): Promise<void> {
   if (storeKind === "redis") {
-    await redis(["DEL", key]);
-    if (items.length) await redis(["RPUSH", key, ...items.map((i) => JSON.stringify(i))]);
+    await redisCommand(["DEL", key]);
+    if (items.length) await redisCommand(["RPUSH", key, ...items.map((i) => JSON.stringify(i))]);
     return;
   }
   await writeDoc(key, items);

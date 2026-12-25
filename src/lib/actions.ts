@@ -1,10 +1,11 @@
 "use server";
 
 import { z } from "zod";
+import { tooMany } from "@/lib/rate-limit";
 import { saveSubscriber } from "@/lib/admin/subscribers";
 import { saveMessage, TOPICS, TOPIC_LABELS, type Topic } from "@/lib/admin/messages";
 
-export type FormState = { ok: boolean; error?: "name" | "email" | "message" | "server" };
+export type FormState = { ok: boolean; error?: "name" | "email" | "message" | "server" | "rate" };
 
 const emailSchema = z.email();
 
@@ -17,6 +18,8 @@ export async function subscribe(_prev: FormState, formData: FormData): Promise<F
   const source = String(formData.get("source") ?? "newsletter").slice(0, 100);
   const locale = String(formData.get("locale") ?? "").slice(0, 5);
   if (!emailSchema.safeParse(email).success) return { ok: false, error: "email" };
+
+  if (await tooMany("subscribe", 5, 600)) return { ok: false, error: "rate" };
 
   const synced = await addToBrevo(email, source);
 
@@ -83,6 +86,8 @@ export async function sendContact(_prev: FormState, formData: FormData): Promise
   }
   const { name, email, message } = parsed.data;
   const locale = String(formData.get("locale") ?? "").slice(0, 5);
+
+  if (await tooMany("contact", 5, 600)) return { ok: false, error: "rate" };
 
   const topic = TOPICS.find((t) => t === formData.get("topic"));
 
