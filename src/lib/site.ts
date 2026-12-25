@@ -1,5 +1,8 @@
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://basantstips.com").replace(/\/$/, "");
 
+/** The picture shown when a link is shared (kept small: some apps skip large ones). */
+export const shareImage = { url: "/brand/og-tips-coffee.jpg", width: 1200, height: 675 };
+
 export const social = {
   youtube: "https://www.youtube.com/@bassantstips397",
   youtubeChannelId: "UCTkMk3dw6uR9Q7HOaT2-rOQ",

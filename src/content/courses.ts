@@ -8,6 +8,8 @@ export type Course = {
   featured: boolean;
   pillar: "front-end" | "code-quality" | "career" | "other";
   image?: string;
+  /** Small copy of the picture for link previews (about 1200px wide). */
+  shareImage?: string;
   udemyUrl: string;
   title: L;
   summary: L;
@@ -22,6 +24,7 @@ export const courses: Course[] = [
     featured: true,
     pillar: "code-quality",
     image: "/brand/course-oop-solid-banner.png",
+    shareImage: "/brand/course-oop-solid-banner.jpg",
     udemyUrl: "https://www.udemy.com/course/object-oriented-programming-solid-principles/",
     title: {
       ar: "البرمجة كائنية التوجه ومبادئ SOLID",

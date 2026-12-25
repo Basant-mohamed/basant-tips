@@ -6,7 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { courses, getCourse } from "@/content/courses";
-import { alternates, siteUrl, url } from "@/lib/site";
+import { alternates, siteUrl, url, shareImage } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 
 export const dynamicParams = false;
@@ -23,7 +23,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/courses/
     title: course.title[locale],
     description: course.summary[locale],
     alternates: alternates(locale, `/courses/${slug}`),
-    openGraph: course.image ? { images: [{ url: course.image, width: 1500, height: 844 }] } : undefined,
+    openGraph: {
+      siteName: "Basant's Tips",
+      locale: locale === "ar" ? "ar_EG" : "en_US",
+      images: [course.shareImage ? { url: course.shareImage, width: 1200, height: 675 } : shareImage],
+    },
   };
 }
 

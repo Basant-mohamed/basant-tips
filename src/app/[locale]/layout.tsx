@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { alternates, siteUrl, social } from "@/lib/site";
+import { alternates, siteUrl, social, shareImage } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { homeTestimonials } from "@/content/testimonials";
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       type: "website",
       siteName: t("siteName"),
       locale: locale === "ar" ? "ar_EG" : "en_US",
-      images: [{ url: "/brand/og-tips-coffee.png", width: 1507, height: 848, alt: t("siteName") }],
+      images: [{ ...shareImage, alt: t("siteName") }],
     },
     twitter: { card: "summary_large_image" },
   };

@@ -7,7 +7,7 @@ import { getRelatedTips, getTip, getTipSlugs } from "@/lib/tips";
 import { courses } from "@/content/courses";
 import TipCard from "@/components/TipCard";
 import CourseCard from "@/components/CourseCard";
-import { alternates, siteUrl, url } from "@/lib/site";
+import { alternates, shareImage, siteUrl, url } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import NewsletterForm from "@/components/NewsletterForm";
 
@@ -25,7 +25,15 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/tips/[sl
     title: tip.meta.title,
     description: tip.meta.description,
     alternates: alternates(locale, `/tips/${slug}`),
-    openGraph: { type: "article", publishedTime: tip.meta.date, authors: ["Basant Mohamed"] },
+    // A page's openGraph replaces the site's, so the picture and site name are repeated here.
+    openGraph: {
+      type: "article",
+      publishedTime: tip.meta.date,
+      authors: ["Basant Mohamed"],
+      siteName: "Basant's Tips",
+      locale: locale === "ar" ? "ar_EG" : "en_US",
+      images: [shareImage],
+    },
   };
 }
 
@@ -52,7 +60,7 @@ export default async function TipPage({ params }: PageProps<"/[locale]/tips/[slu
               datePublished: tip.meta.date,
               inLanguage: locale,
               url: url(locale, `/tips/${slug}`),
-              image: `${siteUrl}/brand/og-tips-coffee.png`,
+              image: `${siteUrl}${shareImage.url}`,
               author: { "@id": `${siteUrl}/#basant` },
               publisher: { "@id": `${siteUrl}/#org` },
             },
