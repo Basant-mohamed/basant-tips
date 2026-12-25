@@ -37,9 +37,7 @@ export default function Header({ showTestimonials = false }: { showTestimonials?
   const { main, pages, contact } = menu(showTestimonials);
   const pageActive = pages.some((p) => typeof p.href === "string" && pathname.startsWith(p.href));
   const pill = (active: boolean) =>
-    `block rounded-full px-3 py-2 tracking-wide transition lg:px-4 ${
-      active ? "bg-white/20 text-white" : "text-white/85 hover:bg-white/10 hover:text-white"
-    }`;
+    `block rounded-md px-3 py-2 transition ${active ? "text-brand" : "text-ink/75 hover:text-ink"}`;
 
   // Close the "Pages" dropdown after a choice or a click elsewhere.
   useEffect(() => {
@@ -60,22 +58,22 @@ export default function Header({ showTestimonials = false }: { showTestimonials?
   }, []);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 md:px-6 ${scrolled || open ? "" : "md:bg-white"}`}>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-white/95 backdrop-blur transition-shadow ${
+        scrolled || open ? "border-line shadow-sm" : "border-transparent"
+      }`}
+    >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:rounded focus:bg-white focus:p-2">
         {t("skip")}
       </a>
-      <div
-        className={`nav-gradient mx-auto text-white transition-all duration-500 ${
-          scrolled || open ? "max-w-none shadow-lg md:-mx-6" : "nav-tab md:max-w-6xl"
-        }`}
-      >
-        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 md:px-8">
+      <div>
+        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4">
           <Link href="/" className="shrink-0" aria-label="Basant's Tips">
-            <Image src="/brand/logo-white.png" alt="Basant's Tips" width={120} height={62} priority />
+            <Image src="/brand/logo-orange.png" alt="Basant's Tips" width={112} height={58} priority />
           </Link>
 
           <nav aria-label={t("menu")} className="hidden md:block">
-            <ul className="flex items-center gap-1 text-[15px] font-semibold lg:gap-3">
+            <ul className="flex items-center gap-0.5 text-[15px] font-semibold lg:gap-2">
               {main.map(({ key, href }) => (
                 <li key={key}>
                   <Link
@@ -95,7 +93,7 @@ export default function Header({ showTestimonials = false }: { showTestimonials?
                       <path d="M6 9l6 6 6-6" />
                     </svg>
                   </summary>
-                  <ul className="absolute end-0 top-full mt-2 w-48 overflow-hidden rounded-2xl bg-white py-2 text-ink shadow-xl">
+                  <ul className="absolute end-0 top-full mt-2 w-48 overflow-hidden rounded-lg border border-line bg-white py-2 text-ink shadow-lg">
                     {pages.map(({ key, href }) => {
                       const active = typeof href === "string" && pathname.startsWith(href);
                       return (
@@ -103,7 +101,7 @@ export default function Header({ showTestimonials = false }: { showTestimonials?
                           <Link
                             href={href}
                             aria-current={active ? "page" : undefined}
-                            className={`block px-5 py-2.5 transition hover:bg-cream hover:text-brand ${active ? "text-brand" : ""}`}
+                            className={`block px-5 py-2.5 transition hover:bg-cream hover:text-brand-deep ${active ? "text-brand" : ""}`}
                           >
                             {t(key)}
                           </Link>
@@ -114,15 +112,15 @@ export default function Header({ showTestimonials = false }: { showTestimonials?
                 </details>
               </li>
               <li>
-                <Link href={contact.href} aria-current={pathname.startsWith("/contact") ? "page" : undefined} className={pill(pathname.startsWith("/contact"))}>
+                <Link href={contact.href} aria-current={pathname.startsWith("/contact") ? "page" : undefined} className="btn-gradient ms-2 py-2!">
                   {t("contact")}
                 </Link>
               </li>
-              <li className="ms-2">
+              <li className="ms-1">
                 <Link
                   href={pathname}
                   locale={other}
-                  className="block rounded-full bg-white px-4 py-1.5 font-bold text-brand-deep transition hover:bg-cream"
+                  className="block rounded-md px-3 py-2 font-bold text-ink/60 transition hover:text-brand-deep"
                 >
                   {t("switch")}
                 </Link>
@@ -132,7 +130,7 @@ export default function Header({ showTestimonials = false }: { showTestimonials?
 
           <button
             type="button"
-            className="rounded p-2 md:hidden"
+            className="rounded p-2 text-ink md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={t("menu")}
@@ -145,8 +143,8 @@ export default function Header({ showTestimonials = false }: { showTestimonials?
         </div>
 
         {open && (
-          <nav id="mobile-nav" aria-label={t("menu")} className="border-t border-white/20 md:hidden">
-            <ul className="flex flex-col px-4 py-2 font-semibold">
+          <nav id="mobile-nav" aria-label={t("menu")} className="border-t border-line md:hidden">
+            <ul className="flex flex-col px-4 py-2 font-semibold text-ink">
               {[...main, ...pages, contact].map(({ key, href }) => (
                 <li key={key}>
                   <Link href={href} className="block py-3" onClick={() => setOpen(false)}>

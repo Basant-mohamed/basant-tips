@@ -5,9 +5,13 @@
   --color-brand: #dd6200;
   --color-brand-deep: #c8441a;
   --color-brand-dark: #a8360f;
-  --color-ink: #1f1a17;
-  --color-cream: #fff7f0;
-  --color-sand: #f6e8dc;
+  /* Neutral, corporate base: white and slate greys, with the orange as an accent only. */
+  --color-ink: #0f172a;
+  --color-cream: #f8fafc;
+  --color-sand: #eef2f6;
+  --color-surface: #ffffff;
+  --color-line: #e2e8f0;
+  --color-muted: #64748b;
   --font-sans: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
   /* Hand-lettered accent, like the logo. Arabic letters fall through to Aref Ruqaa. */
   --font-script: var(--font-kaushan), var(--font-ruqaa), cursive;
@@ -23,31 +27,6 @@
       transform: none;
     }
   }
-}
-
-/* Full-width band with wavy top and bottom edges (the shape stretches with the section). */
-.wave-band {
-  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 736' preserveAspectRatio='none'%3E%3Cpath d='M0 0C500 40 900 75 1200 62C1400 55 1520 35 1600 18L1600 736C1450 720 1200 680 900 662C500 645 250 670 0 710Z'/%3E%3C/svg%3E");
-  -webkit-mask: var(--wave) center / 100% 100% no-repeat;
-  mask: var(--wave) center / 100% 100% no-repeat;
-}
-
-/* Light peach on the photo side, deep orange behind the white text. */
-.wave-band-tint {
-  background-image: linear-gradient(
-    to right,
-    rgb(247 197 159 / 0.9),
-    rgb(221 98 0 / 0.9) 45%,
-    rgb(200 68 26 / 0.95)
-  );
-}
-[dir="rtl"] .wave-band-tint {
-  background-image: linear-gradient(
-    to left,
-    rgb(247 197 159 / 0.9),
-    rgb(221 98 0 / 0.9) 45%,
-    rgb(200 68 26 / 0.95)
-  );
 }
 
 /* A hidden tab panel must stay hidden even though the panel sets display: grid. */
@@ -75,12 +54,18 @@ em.font-script {
   padding-inline: 0.06em;
 }
 
+/* Highlighted words in titles: plain orange, same font. */
+.highlight {
+  font-style: normal;
+  color: var(--color-brand);
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-cream);
+  background: var(--color-surface);
   color: var(--color-ink);
 }
 
@@ -93,81 +78,51 @@ body {
 
 /* Template-inspired building blocks, in the brand palette. */
 @utility text-gradient {
-  background-image: linear-gradient(90deg, var(--color-brand), var(--color-brand-deep));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-brand);
 }
 
 @utility btn-gradient {
   display: inline-block;
-  border-radius: 9999px;
-  padding: 0.85rem 2rem;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.5rem;
   font-weight: 700;
   color: white;
-  background-image: linear-gradient(105deg, var(--color-brand), var(--color-brand-deep));
-  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--color-brand-deep) 70%, transparent);
-  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+  background-color: var(--color-brand);
+  transition: background-color 0.2s;
   &:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.05);
-    box-shadow: 0 14px 28px -10px color-mix(in srgb, var(--color-brand-deep) 80%, transparent);
+    background-color: var(--color-brand-deep);
   }
   &:disabled {
     opacity: 0.6;
-    transform: none;
   }
 }
 
 @utility btn-outline {
   display: inline-block;
-  border-radius: 9999px;
-  padding: 0.75rem 1.9rem;
+  border-radius: 0.5rem;
+  padding: 0.7rem 1.45rem;
   font-weight: 700;
-  border: 2px solid var(--color-brand);
-  color: var(--color-brand-deep);
-  transition: background-color 0.2s, color 0.2s;
+  border: 1px solid var(--color-line);
+  background-color: white;
+  color: var(--color-ink);
+  transition: border-color 0.2s, color 0.2s;
   &:hover {
-    background-color: var(--color-brand);
-    color: white;
+    border-color: var(--color-brand);
+    color: var(--color-brand-deep);
   }
 }
 
 @utility card-lift {
   transition: transform 0.25s, box-shadow 0.25s;
   &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--color-brand-deep) 45%, transparent);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -16px rgb(15 23 42 / 0.25);
   }
 }
 
-/* Header "tab": a gradient bar hanging from the top edge, with concave top corners. */
+/* Orange gradient, used by the intro screen and the admin header. */
 .nav-gradient {
   background-image: linear-gradient(100deg, var(--color-brand) 0%, #d8560a 50%, var(--color-brand-deep) 100%);
-}
-
-@media (min-width: 768px) {
-  .nav-tab {
-    position: relative;
-    border-radius: 0 0 2.5rem 2.5rem;
-  }
-  .nav-tab::before,
-  .nav-tab::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    width: 2rem;
-    height: 2rem;
-    pointer-events: none;
-  }
-  .nav-tab::before {
-    right: 100%;
-    background: radial-gradient(circle at 0 100%, transparent 1.95rem, var(--color-brand) 2rem);
-  }
-  .nav-tab::after {
-    left: 100%;
-    background: radial-gradient(circle at 100% 100%, transparent 1.95rem, var(--color-brand-deep) 2rem);
-  }
 }
 
 :focus-visible {
@@ -299,4 +254,36 @@ body {
 }
 .cup-end {
   margin-inline: 0.3em 0.1em;
+}
+
+/* Large faint logo mark in the dark sections, with a slowly glowing lamp. */
+.logo-mark {
+  width: 15rem;
+  aspect-ratio: 175 / 333;
+}
+.logo-mark-cup {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  color: rgb(255 255 255 / 0.06);
+}
+.logo-mark-glow {
+  position: absolute;
+  left: 50%;
+  top: 17%;
+  width: 90%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(221 98 0 / 0.45), rgb(221 98 0 / 0) 65%);
+  animation: mark-glow 3.5s ease-in-out infinite alternate;
+}
+@keyframes mark-glow {
+  from { opacity: 0.45; scale: 0.85; }
+  to { opacity: 1; scale: 1.1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-mark-glow { animation: none; }
 }

@@ -22,7 +22,7 @@ export default function VerticalTabs({ labels, panels, label }: { labels: ReactN
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_3fr]">
-      <div role="tablist" aria-label={label} aria-orientation="vertical" className="flex flex-col gap-3" onKeyDown={onKeyDown}>
+      <div role="tablist" aria-label={label} aria-orientation="vertical" className="flex flex-col gap-2" onKeyDown={onKeyDown}>
         {labels.map((content, i) => {
           const selected = i === index;
           return (
@@ -38,11 +38,11 @@ export default function VerticalTabs({ labels, panels, label }: { labels: ReactN
               aria-controls={`${id}-panel-${i}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setIndex(i)}
-              className={`rounded-2xl p-[2px] text-start transition ${
-                selected ? "bg-linear-to-r from-brand to-brand-deep shadow-md" : "bg-sand hover:bg-brand/40"
+              className={`rounded-lg border border-s-4 px-5 py-4 text-start font-bold transition ${
+                selected ? "border-line border-s-brand bg-white text-ink shadow-sm" : "border-transparent border-s-transparent text-ink/60 hover:bg-white hover:text-ink"
               }`}
             >
-              <span className={`block rounded-[14px] px-5 py-4 font-bold ${selected ? "text-white" : "bg-white"}`}>{content}</span>
+              {content}
             </button>
           );
         })}
@@ -55,7 +55,7 @@ export default function VerticalTabs({ labels, panels, label }: { labels: ReactN
           role="tabpanel"
           aria-labelledby={`${id}-tab-${i}`}
           hidden={i !== index}
-          className="animate-fade-in grid items-center gap-8 rounded-3xl bg-white p-6 shadow-sm md:grid-cols-2 md:p-8"
+          className="animate-fade-in grid items-center gap-8 rounded-xl border border-line bg-white p-6 md:grid-cols-2 md:p-8"
         >
           {panel}
         </div>

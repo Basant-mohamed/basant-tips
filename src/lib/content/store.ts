@@ -57,3 +57,53 @@ export async function writeDoc(key: string, value: unknown): Promise<void> {
   }
   throw new Error("No database is connected. Add the Upstash Redis keys (KV_REST_API_URL, KV_REST_API_TOKEN).");
 }
+
+/* ---------- Lists (newest first), used for contact messages ---------- */
+
+async function redis(command: (string | number)[]) {
+  const res = await fetch(url!, {
+    method: "POST",
+    headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+    body: JSON.stringify(command),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Database request failed (${res.status})`);
+  return ((await res.json()) as { result: unknown }).result;
+}
+
+/** Adds an item at the front of a list, keeping at most `max` items. */
+export async function listPush(key: string, item: unknown, max = 1000): Promise<void> {
+  if (storeKind === "redis") {
+    await redis(["LPUSH", key, JSON.stringify(item)]);
+    await redis(["LTRIM", key, 0, max - 1]);
+    return;
+  }
+  if (storeKind === "local") {
+    const items = (await listAll(key)) as unknown[];
+    await writeDoc(key, [item, ...items].slice(0, max));
+    return;
+  }
+  throw new Error("No database is connected.");
+}
+
+export async function listAll(key: string): Promise<unknown[]> {
+  if (storeKind === "redis") {
+    const raw = (await redis(["LRANGE", key, 0, -1])) as string[] | null;
+    return (raw ?? []).map((s) => JSON.parse(s));
+  }
+  if (storeKind === "local") {
+    const doc = await readDoc(key);
+    return Array.isArray(doc) ? doc : [];
+  }
+  return [];
+}
+
+/** Replaces the whole list (for marking as read and deleting; the list is small). */
+export async function listReplace(key: string, items: unknown[]): Promise<void> {
+  if (storeKind === "redis") {
+    await redis(["DEL", key]);
+    if (items.length) await redis(["RPUSH", key, ...items.map((i) => JSON.stringify(i))]);
+    return;
+  }
+  await writeDoc(key, items);
+}

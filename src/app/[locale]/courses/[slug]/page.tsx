@@ -81,21 +81,21 @@ export default async function CoursePage({ params }: PageProps<"/[locale]/course
           ],
         }}
       />
-      <section className="rounded-b-[3rem] bg-linear-to-br from-brand to-brand-deep text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2">
+      <section className="border-b border-line bg-cream">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2">
           <div>
-            <Link href="/courses" className="text-white/80 hover:text-white">{t("courses.back")}</Link>
-            <h1 className="mt-3 text-3xl font-extrabold md:text-4xl">{course.title[locale]}</h1>
-            <p className="mt-4 text-lg text-white/90">{course.summary[locale]}</p>
-            <div className="mt-8"><a href={course.udemyUrl} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full bg-white px-8 py-4 text-lg font-bold text-brand-deep shadow-lg transition hover:-translate-y-0.5">{t("courses.enroll")}</a></div>
+            <Link href="/courses" className="text-sm font-semibold text-muted hover:text-brand-deep">{t("courses.back")}</Link>
+            <h1 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">{course.title[locale]}</h1>
+            <p className="mt-4 text-lg leading-relaxed text-muted">{course.summary[locale]}</p>
+            <div className="mt-8"><a href={course.udemyUrl} target="_blank" rel="noopener noreferrer" className="btn-gradient">{t("courses.enroll")}</a></div>
           </div>
           {course.image && (
-            <Image src={course.image} alt={course.title[locale]} width={750} height={422} priority className="rounded-2xl shadow-xl" />
+            <Image src={course.image} alt={course.title[locale]} width={750} height={422} priority className="rounded-xl border border-line shadow-lg" />
           )}
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-2">
         <section>
           <h2 className="text-2xl font-extrabold">{t("courses.outcomes")}</h2>
           <ul className="mt-4 space-y-3">
@@ -124,7 +124,7 @@ export default async function CoursePage({ params }: PageProps<"/[locale]/course
         <h2 className="text-2xl font-extrabold">{t("courses.faq")}</h2>
         <div className="mt-4 space-y-3">
           {course.faq[locale].map((f) => (
-            <details key={f.q} className="rounded-2xl bg-white p-5 shadow-sm open:shadow-md">
+            <details key={f.q} className="rounded-lg border border-line bg-white p-5">
               <summary className="cursor-pointer font-bold">{f.q}</summary>
               <p className="mt-2 text-ink/80">{f.a}</p>
             </details>

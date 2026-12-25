@@ -4,6 +4,7 @@ import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { endSession, passwordMatches, requireAdmin, startSession } from "@/lib/admin/auth";
 import { LANDING_TAG, landingSchema, saveLanding } from "@/lib/content/landing";
+import { updateMessages } from "@/lib/admin/messages";
 
 export type LoginState = { error?: string };
 
@@ -47,4 +48,17 @@ export async function saveContent(_prev: SaveState, formData: FormData): Promise
   updateTag(LANDING_TAG);
   revalidatePath("/", "layout");
   return { ok: true, at: Date.now() };
+}
+
+/** Messages page: mark one message read/unread, or delete it. */
+export async function setMessageRead(id: string, read: boolean) {
+  await requireAdmin();
+  await updateMessages((list) => list.map((m) => (m.id === id ? { ...m, read } : m)));
+  revalidatePath("/admin", "layout");
+}
+
+export async function deleteMessage(id: string) {
+  await requireAdmin();
+  await updateMessages((list) => list.filter((m) => m.id !== id));
+  revalidatePath("/admin", "layout");
 }

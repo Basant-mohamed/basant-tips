@@ -74,7 +74,12 @@
     "testimonialsTitle": "What they <em>think</em>",
     "testimonialsDot": "Show testimonials {n}",
     "testimonialsSample": "Example",
-    "testimonialsSampleName": "Example student {n}"
+    "testimonialsSampleName": "Example student {n}",
+    "heroFacts": [
+      "Tech lead, 10 years in software",
+      "Udemy course",
+      "Explained in Arabic"
+    ]
   },
   "courses": {
     "title": "Courses",

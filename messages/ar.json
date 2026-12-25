@@ -74,7 +74,12 @@
     "testimonialsTitle": "قالوا <em>إيه</em>؟",
     "testimonialsDot": "اعرض الآراء {n}",
     "testimonialsSample": "مثال",
-    "testimonialsSampleName": "طالب للتجربة {n}"
+    "testimonialsSampleName": "طالب للتجربة {n}",
+    "heroFacts": [
+      "تيك ليد بخبرة 10 سنين",
+      "كورس على Udemy",
+      "شرح بالعربي"
+    ]
   },
   "courses": {
     "title": "الكورسات",

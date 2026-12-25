@@ -5,9 +5,8 @@ import type { TipMeta } from "@/lib/tips";
 export default function TipCard({ tip }: { tip: TipMeta }) {
   const t = useTranslations();
   return (
-    <article className="card-lift relative flex flex-col overflow-hidden rounded-3xl bg-white p-7 shadow-sm">
-      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-brand to-brand-deep" />
-      <p className="w-fit rounded-full bg-sand px-3 py-1 text-xs font-bold text-brand-dark">{t(`home.pillars.${tip.pillar}.title`)}</p>
+    <article className="card-lift relative flex flex-col overflow-hidden rounded-xl border border-line bg-white p-7">
+      <p className="w-fit rounded-md bg-brand/10 px-2.5 py-1 text-xs font-bold text-brand-deep">{t(`home.pillars.${tip.pillar}.title`)}</p>
       <h3 className="mt-4 text-lg font-bold">
         <Link href={`/tips/${tip.slug}`} className="after:absolute after:inset-0 hover:text-brand-deep">
           {tip.title}

@@ -16,14 +16,14 @@ export default function SectionHeading({
 }) {
   return (
     <div className={center ? "mx-auto max-w-2xl text-center" : ""}>
-      {eyebrow && <p className="text-sm font-bold uppercase tracking-[0.2em] text-brand">{eyebrow}</p>}
-      <Tag className="mt-2 text-3xl font-extrabold leading-tight md:text-4xl">{title}</Tag>
-      {text && <p className="mt-4 text-lg text-ink/70">{text}</p>}
+      {eyebrow && <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">{eyebrow}</p>}
+      <Tag className="mt-3 text-3xl font-bold leading-tight tracking-tight md:text-4xl">{title}</Tag>
+      {text && <p className="mt-4 text-lg text-muted">{text}</p>}
     </div>
   );
 }
 
 /** Rich-text tag map for next-intl: `t.rich("key", highlight)` turns <em>word</em> into a gradient word. */
 export const highlight = {
-  em: (chunks: ReactNode) => <em className="text-gradient font-script not-italic">{chunks}</em>,
+  em: (chunks: ReactNode) => <em className="highlight">{chunks}</em>,
 };

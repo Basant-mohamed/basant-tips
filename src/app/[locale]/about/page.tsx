@@ -1,4 +1,3 @@
-import { WithCup } from "@/components/CupIcon";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -35,7 +34,6 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
 
       <section className="mx-auto grid max-w-6xl items-center gap-14 px-4 py-20 lg:grid-cols-2">
         <div className="relative mx-auto w-full max-w-md">
-          <div aria-hidden="true" className="absolute -inset-3 -z-10 -rotate-3 rounded-[3rem] bg-linear-to-br from-brand to-brand-deep" />
           <Image
             src="/brand/basant-portrait.jpg"
             alt="Basant Mohamed"
@@ -43,25 +41,25 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
             height={1280}
             priority
             sizes="(min-width: 1024px) 448px, 90vw"
-            className="aspect-4/5 w-full rounded-[3rem] object-cover object-top shadow-2xl"
+            className="aspect-4/5 w-full rounded-2xl object-cover object-top shadow-xl"
           />
         </div>
 
         <div>
           <SectionHeading eyebrow={t("about.eyebrow")} title={t.rich("about.heading", highlight)} />
-          <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/80">
+          <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/75">
             <p>{t("about.p1")}</p>
             <p>{t("about.p2")}</p>
             <p>
-              <WithCup className="text-brand">{t("about.p3")}</WithCup>
+              {t("about.p3")}
             </p>
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
             {info.map((item) => (
-              <div key={item.title} className="card-lift rounded-3xl bg-white p-6 shadow-sm">
+              <div key={item.title} className="rounded-xl border border-line bg-white p-6">
                 <span
-                  className="flex h-14 w-14 items-center justify-center rounded-full bg-linear-to-br from-brand to-brand-deep text-lg font-extrabold text-white shadow-lg"
+                  className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand/10 text-base font-bold text-brand"
                   dir="ltr"
                   aria-hidden="true"
                 >

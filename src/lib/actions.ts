@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { saveMessage } from "@/lib/admin/messages";
 
 export type FormState = { ok: boolean; error?: "name" | "email" | "message" | "server" };
 
@@ -38,7 +39,10 @@ const contactSchema = z.object({
   message: z.string().trim().min(10).max(4000),
 });
 
-/** Emails a contact message to CONTACT_TO_EMAIL with Resend. */
+/**
+ * Saves a contact message for the admin panel (Admin → Messages) and emails a copy with Resend.
+ * The visitor sees success if either worked, so a message is never lost silently.
+ */
 export async function sendContact(_prev: FormState, formData: FormData): Promise<FormState> {
   // Honeypot field: real people never fill it.
   if (formData.get("company")) return { ok: true };
@@ -52,29 +56,47 @@ export async function sendContact(_prev: FormState, formData: FormData): Promise
     const field = parsed.error.issues[0]?.path[0];
     return { ok: false, error: field === "name" || field === "email" || field === "message" ? field : "server" };
   }
+  const { name, email, message } = parsed.data;
+  const locale = String(formData.get("locale") ?? "").slice(0, 5);
 
+  const emailed = await emailContact(name, email, message);
+
+  let saved = false;
+  try {
+    await saveMessage({ name, email, message, locale, emailed });
+    saved = true;
+  } catch (e) {
+    console.error("[contact] could not save the message", e);
+  }
+
+  if (saved || emailed) return { ok: true };
+  if (process.env.NODE_ENV !== "production") {
+    console.warn("[contact] not saved or emailed (no database or Resend); message from", email);
+    return { ok: true };
+  }
+  return { ok: false, error: "server" };
+}
+
+async function emailContact(name: string, email: string, message: string): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
-  if (!key || !to) {
-    console.warn("[contact] Resend is not configured; message from", parsed.data.email);
-    return process.env.NODE_ENV === "production" ? { ok: false, error: "server" } : { ok: true };
+  if (!key || !to) return false;
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
+      body: JSON.stringify({
+        from: process.env.CONTACT_FROM_EMAIL || "Basant's Tips <onboarding@resend.dev>",
+        to: [to],
+        reply_to: email,
+        subject: `Basant's Tips: message from ${name}`,
+        text: `${name} <${email}>\n\n${message}`,
+      }),
+    });
+    if (!res.ok) console.error("[contact] Resend error", res.status, await res.text());
+    return res.ok;
+  } catch (e) {
+    console.error("[contact] Resend request failed", e);
+    return false;
   }
-
-  const { name, email, message } = parsed.data;
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({
-      from: process.env.CONTACT_FROM_EMAIL || "Basant's Tips <onboarding@resend.dev>",
-      to: [to],
-      reply_to: email,
-      subject: `Basant's Tips: message from ${name}`,
-      text: `${name} <${email}>\n\n${message}`,
-    }),
-  });
-  if (!res.ok) {
-    console.error("[contact] Resend error", res.status, await res.text());
-    return { ok: false, error: "server" };
-  }
-  return { ok: true };
 }

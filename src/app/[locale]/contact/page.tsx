@@ -32,9 +32,9 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           <SectionHeading eyebrow={t("contact.eyebrow")} title={t.rich("contact.formTitle", highlight)} text={t("contact.intro")} />
           <dl className="mt-10 grid grid-cols-2 gap-4">
             {stats.map((s) => (
-              <div key={s.label} className="rounded-3xl bg-white p-5 text-center shadow-sm">
+              <div key={s.label} className="rounded-xl border border-line bg-white p-5 text-center">
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="text-3xl font-extrabold text-gradient" dir="ltr">{s.value}</dd>
+                <dd className="text-3xl font-bold text-brand" dir="ltr">{s.value}</dd>
                 <dd className="mt-1 text-sm font-semibold text-ink/65">{s.label}</dd>
               </div>
             ))}

@@ -21,14 +21,14 @@ export default async function WorkshopsPage({ params }: PageProps<"/[locale]/wor
       <div className="mx-auto max-w-6xl space-y-14 px-4 py-14">
         <section>
           <h2 className="text-2xl font-extrabold">{t("upcoming")}</h2>
-          <p className="mt-3 rounded-3xl border-2 border-dashed border-brand/40 bg-white p-8 text-ink/80">{t("none")}</p>
+          <p className="mt-3 rounded-xl border border-dashed border-line bg-cream p-8 text-muted">{t("none")}</p>
         </section>
         <section>
           <h2 className="text-2xl font-extrabold">{t("topicsTitle")}</h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {topics.map((topic, i) => (
-              <li key={topic} className="card-lift flex items-center gap-4 rounded-3xl bg-white p-6 shadow-sm">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-brand to-brand-deep font-bold text-white shadow-md">{i + 1}</span>
+              <li key={topic} className="flex items-center gap-4 rounded-xl border border-line bg-white p-6">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand/10 font-bold text-brand">{i + 1}</span>
                 <span className="font-semibold">{topic}</span>
               </li>
             ))}

@@ -8,16 +8,16 @@ export default function CourseCard({ course }: { course: Course }) {
   const t = useTranslations("courses");
   const locale = useLocale() as Locale;
   return (
-    <article className="card-lift flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm">
+    <article className="card-lift flex flex-col overflow-hidden rounded-xl border border-line bg-white">
       <div className="relative">
         {course.image ? (
           <Image src={course.image} alt={course.title[locale]} width={750} height={422} className="aspect-video w-full object-cover" />
         ) : (
-          <div className="flex aspect-video items-center justify-center bg-linear-to-br from-brand to-brand-deep">
+          <div className="flex aspect-video items-center justify-center bg-cream">
             <Image src="/brand/icon-cup-orange.jpg" alt="" width={120} height={120} className="rounded-xl" />
           </div>
         )}
-        <span className="absolute -bottom-4 inset-s-6 rounded-full bg-linear-to-r from-brand to-brand-deep px-4 py-1.5 text-sm font-bold text-white shadow-lg">
+        <span className="absolute -bottom-3.5 inset-s-6 rounded-md bg-ink px-3 py-1 text-xs font-bold tracking-wide text-white">
           Udemy
         </span>
       </div>

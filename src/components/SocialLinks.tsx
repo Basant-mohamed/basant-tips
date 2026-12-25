@@ -28,7 +28,7 @@ export default function SocialLinks({ className = "" }: { className?: string }) 
             target="_blank"
             rel="noopener noreferrer"
             aria-label={l.name}
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-current/10 transition hover:bg-linear-to-br hover:from-brand hover:to-brand-deep hover:text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-lg bg-current/10 transition hover:bg-brand hover:text-white"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d={l.d} />

@@ -76,21 +76,21 @@ export default function TestimonialCarousel({
       >
         {items.map((q, i) => (
           <li key={i} className="w-full shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
-            <figure className="relative flex h-full flex-col rounded-3xl bg-white p-8 shadow-sm transition hover:shadow-lg">
+            <figure className="relative flex h-full flex-col rounded-xl border border-line bg-white p-8">
               {sampleLabel && (
-                <span className="mb-4 w-fit rounded-full border border-dashed border-brand px-3 py-0.5 text-xs font-bold text-brand-deep">
+                <span className="mb-4 w-fit rounded-md border border-dashed border-line px-2.5 py-0.5 text-xs font-bold text-muted">
                   {sampleLabel}
                 </span>
               )}
-              <blockquote className="flex-1 text-ink/80 italic">“{q.quote}”</blockquote>
-              <figcaption className="mt-8 pe-14">
-                <p className="text-lg font-black">{q.name}</p>
-                <p className="text-sm font-bold text-brand">{q.role}</p>
+              <blockquote className="flex-1 leading-relaxed text-ink/80">“{q.quote}”</blockquote>
+              <figcaption className="mt-8 border-t border-line pt-5 pe-12">
+                <p className="font-bold">{q.name}</p>
+                <p className="text-sm text-muted">{q.role}</p>
               </figcaption>
               <svg
                 aria-hidden="true"
                 viewBox="0 0 48 40"
-                className="absolute end-8 bottom-8 h-9 w-11 fill-brand/80 rtl:-scale-x-100"
+                className="absolute end-8 bottom-7 h-6 w-7 fill-line rtl:-scale-x-100"
               >
                 <path d="M0 40V22C0 9 7 1 20 0v8c-6 1-9 5-9 12h9v20H0zm28 0V22c0-13 7-21 20-22v8c-6 1-9 5-9 12h9v20H28z" />
               </svg>
