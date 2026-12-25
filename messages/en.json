@@ -272,5 +272,11 @@
         ]
       }
     ]
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "text": "This page could not be shown. Please try again in a moment.",
+    "retry": "Try again",
+    "back": "Back to the home page"
   }
 }
