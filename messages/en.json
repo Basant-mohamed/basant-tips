@@ -149,7 +149,7 @@
     "text": "Subscribe to get new tips, courses and workshops.",
     "placeholder": "Your email",
     "button": "Subscribe",
-    "done": "You're subscribed! Your first tip is on its way"
+    "done": "You're subscribed! New tips will come to your email."
   },
   "errors": {
     "name": "Please enter your name (at least 2 letters).",

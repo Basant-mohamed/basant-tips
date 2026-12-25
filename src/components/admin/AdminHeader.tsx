@@ -3,7 +3,7 @@ import Link from "next/link";
 import { logout } from "@/app/admin/actions";
 import { unreadCount } from "@/lib/admin/messages";
 
-export default async function AdminHeader({ active }: { active: "landing" | "tips" | "messages" }) {
+export default async function AdminHeader({ active }: { active: "landing" | "tips" | "messages" | "subscribers" }) {
   const unread = await unreadCount();
   const tab = (on: boolean) => `rounded-full px-3 py-1.5 ${on ? "bg-white/20" : "hover:bg-white/15"}`;
   return (
@@ -16,6 +16,9 @@ export default async function AdminHeader({ active }: { active: "landing" | "tip
           </Link>
           <Link href="/admin/tips" className={tab(active === "tips")}>
             Tips
+          </Link>
+          <Link href="/admin/subscribers" className={tab(active === "subscribers")}>
+            Subscribers
           </Link>
           <Link href="/admin/messages" className={`${tab(active === "messages")} flex items-center gap-2`}>
             Messages

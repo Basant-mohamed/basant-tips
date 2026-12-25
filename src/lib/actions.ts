@@ -1,36 +1,61 @@
 "use server";
 
 import { z } from "zod";
+import { saveSubscriber } from "@/lib/admin/subscribers";
 import { saveMessage, TOPICS, TOPIC_LABELS, type Topic } from "@/lib/admin/messages";
 
 export type FormState = { ok: boolean; error?: "name" | "email" | "message" | "server" };
 
 const emailSchema = z.email();
 
-/** Adds an email to the Brevo list. Without Brevo keys it only logs (handy in development). */
+/**
+ * Saves a sign-up for the admin panel (Admin → Subscribers) and adds it to the Brevo list.
+ * The visitor sees success if either worked, so an email is never lost silently.
+ */
 export async function subscribe(_prev: FormState, formData: FormData): Promise<FormState> {
-  const email = String(formData.get("email") ?? "").trim();
-  const source = String(formData.get("source") ?? "newsletter").slice(0, 40);
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const source = String(formData.get("source") ?? "newsletter").slice(0, 100);
+  const locale = String(formData.get("locale") ?? "").slice(0, 5);
   if (!emailSchema.safeParse(email).success) return { ok: false, error: "email" };
 
-  const key = process.env.BREVO_API_KEY;
-  const listId = Number(process.env.BREVO_LIST_ID);
-  if (!key || !listId) {
-    console.warn(`[newsletter] Brevo is not configured; would subscribe ${email} (${source})`);
-    return process.env.NODE_ENV === "production" ? { ok: false, error: "server" } : { ok: true };
+  const synced = await addToBrevo(email, source);
+
+  let saved = false;
+  try {
+    await saveSubscriber({ email, source, locale, synced });
+    saved = true;
+  } catch (e) {
+    console.error("[newsletter] could not save the sign-up", e);
   }
 
-  const res = await fetch("https://api.brevo.com/v3/contacts", {
-    method: "POST",
-    headers: { "api-key": key, "content-type": "application/json", accept: "application/json" },
-    body: JSON.stringify({ email, listIds: [listId], updateEnabled: true, attributes: { SOURCE: source } }),
-  });
-  // 201 created, 204 updated. Brevo answers 400 "duplicate" for an existing contact, which is fine.
-  if (res.ok) return { ok: true };
-  const body = await res.text();
-  if (body.includes("duplicate")) return { ok: true };
-  console.error("[newsletter] Brevo error", res.status, body);
+  if (saved || synced) return { ok: true };
+  if (process.env.NODE_ENV !== "production") {
+    console.warn("[newsletter] not saved and not sent to Brevo:", email);
+    return { ok: true };
+  }
   return { ok: false, error: "server" };
+}
+
+async function addToBrevo(email: string, source: string): Promise<boolean> {
+  const key = process.env.BREVO_API_KEY;
+  const listId = Number(process.env.BREVO_LIST_ID);
+  if (!key || !listId) return false;
+  try {
+    const res = await fetch("https://api.brevo.com/v3/contacts", {
+      method: "POST",
+      headers: { "api-key": key, "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({ email, listIds: [listId], updateEnabled: true, attributes: { SOURCE: source } }),
+      signal: AbortSignal.timeout(8000),
+    });
+    // 201 created, 204 updated. Brevo answers 400 "duplicate" for an existing contact, which is fine.
+    if (res.ok) return true;
+    const body = await res.text();
+    if (body.includes("duplicate")) return true;
+    console.error("[newsletter] Brevo error", res.status, body);
+  } catch (e) {
+    console.error("[newsletter] Brevo request failed", e);
+  }
+  return false;
 }
 
 const contactSchema = z.object({

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { endSession, passwordMatches, requireAdmin, startSession } from "@/lib/admin/auth";
 import { LANDING_TAG, landingSchema, saveLanding } from "@/lib/content/landing";
 import { updateMessages } from "@/lib/admin/messages";
+import { removeSubscriber } from "@/lib/admin/subscribers";
 import { writeDoc } from "@/lib/content/store";
 import { mergeTips, savedTips, tipSchema, TIPS_KEY, TIPS_TAG } from "@/lib/tips";
 
@@ -86,6 +87,12 @@ export async function deleteTip(slug: string) {
   await writeDoc(TIPS_KEY, (await savedTips()).filter((t) => t.slug !== slug));
   refreshTips();
   redirect("/admin/tips");
+}
+
+export async function deleteSubscriber(email: string) {
+  await requireAdmin();
+  await removeSubscriber(email);
+  revalidatePath("/admin", "layout");
 }
 
 /** Messages page: mark one message read/unread, or delete it. */

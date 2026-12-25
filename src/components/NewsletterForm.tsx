@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import type React from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { subscribe, type FormState } from "@/lib/actions";
 
 /**
@@ -22,6 +22,7 @@ export default function NewsletterForm({
   eyebrow?: string;
 }) {
   const t = useTranslations();
+  const locale = useLocale();
   const [state, action, pending] = useActionState<FormState, FormData>(subscribe, { ok: false });
   const dark = variant === "dark";
 
@@ -42,6 +43,7 @@ export default function NewsletterForm({
       ) : (
         <form action={action} className="mt-6 flex max-w-xl flex-col gap-3 sm:flex-row">
           <input type="hidden" name="source" value={source} />
+          <input type="hidden" name="locale" value={locale} />
           <label htmlFor={`nl-${source}`} className="sr-only">
             {t("newsletter.placeholder")}
           </label>
