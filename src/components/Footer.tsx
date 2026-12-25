@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { LogoMark, WaveEdge } from "./DarkBandDecor";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { WithCup } from "./CupIcon";
 import NewsletterForm from "./NewsletterForm";
 import SocialLinks from "./SocialLinks";
@@ -33,6 +34,9 @@ export default function Footer({ tagline }: { tagline: string }) {
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-6xl px-4 py-6 text-sm text-white/50">
           © {new Date().getFullYear()} Basant&apos;s Tips. {t("footer.rights")}
+          <Link href="/privacy" className="ms-4 underline transition hover:text-white">
+            {t("footer.privacy")}
+          </Link>
         </p>
       </div>
     </footer>

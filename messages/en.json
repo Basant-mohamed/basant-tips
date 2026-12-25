@@ -162,7 +162,8 @@
     "pillars": "Topics",
     "newsletterEyebrow": "Newsletter",
     "newsletterTitle": "Get the <em>tips</em>",
-    "follow": "Follow me"
+    "follow": "Follow me",
+    "privacy": "Privacy"
   },
   "notFound": {
     "title": "This page doesn't exist",
@@ -212,5 +213,62 @@
         ]
       }
     }
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "What this site collects, why, and how to have it removed.",
+    "updated": "Last updated: 25 December 2026",
+    "contact": "Send a request",
+    "sections": [
+      {
+        "title": "Who runs this site",
+        "text": [
+          "Basant's Tips is run by Basant Mohamed."
+        ]
+      },
+      {
+        "title": "When you subscribe to tips",
+        "text": [
+          "We keep your email address, the page you signed up from, the site language and the date.",
+          "We use it only to send you tips, course and workshop news. You can unsubscribe at any time."
+        ]
+      },
+      {
+        "title": "When you send a message or a request",
+        "text": [
+          "We keep your name, email address, message, the offer you asked about, the site language and the date.",
+          "We use it only to reply to you."
+        ]
+      },
+      {
+        "title": "Services that handle your data for us",
+        "text": [
+          "Vercel hosts the site and keeps technical logs, such as IP addresses.",
+          "Upstash stores sign-ups and messages.",
+          "Brevo manages the email list and sends the emails.",
+          "Resend delivers your messages to our inbox."
+        ]
+      },
+      {
+        "title": "Cookies and browser storage",
+        "text": [
+          "One cookie (NEXT_LOCALE) remembers your language.",
+          "Your browser also remembers that you have seen the opening animation, until you close the tab.",
+          "We do not use advertising or tracking cookies."
+        ]
+      },
+      {
+        "title": "Links to other sites",
+        "text": [
+          "Courses are sold on Udemy and videos are on YouTube. Those sites have their own privacy policies."
+        ]
+      },
+      {
+        "title": "Seeing or removing your data",
+        "text": [
+          "Ask us through the contact page and we will show you, correct or delete what we hold about you. We do not sell your data."
+        ]
+      }
+    ]
   }
 }
